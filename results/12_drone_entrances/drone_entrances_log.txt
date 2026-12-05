@@ -1,0 +1,41 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261205185255
+Username: LAPTOP-5N7UIMRA\yyyok
+RunAs User: LAPTOP-5N7UIMRA\yyyok
+Configuration Name: 
+Machine: LAPTOP-5N7UIMRA (Microsoft Windows NT 10.0.26300.0)
+Host Application: powershell -NoProfile -ExecutionPolicy Bypass -File D:\shigatyousa\antigravity\drone_void_entrances_4x4x2\run_drone_entrances.ps1
+Process ID: 26344
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is D:\shigatyousa\antigravity\drone_void_entrances_4x4x2\drone_entrances_log.txt
+==================================================================
+ 広域ドローン 4x4x2 full 林内入り口（樹冠ギャップ + 斜面横向き）抽出
+==================================================================
+[OK] HiOmi_SiteA 用に cloud0_cut.las を採用 (cloud0.las を差し替え)
+
+  [HiOmi_SiteA 完了] 森林10mメッシュ=3856個 | ギャップ入口あり=464 | 横向き入口あり=367 | 両方=219 (Gapボクセル=8,214, Latボクセル=6,087)
+
+  [HiOmi1_SiteB 完了] 森林10mメッシュ=1904個 | ギャップ入口あり=211 | 横向き入口あり=183 | 両方=119 (Gapボクセル=2,083, Latボクセル=4,251)
+Saved: D:\shigatyousa\antigravity\drone_void_entrances_4x4x2\HiOmi_SiteA_gap_entrance_map.png
+Saved: D:\shigatyousa\antigravity\drone_void_entrances_4x4x2\HiOmi_SiteA_lateral_entrance_map.png
+Saved: D:\shigatyousa\antigravity\drone_void_entrances_4x4x2\HiOmi_SiteA_combined_entrance_map.png
+Saved: D:\shigatyousa\antigravity\drone_void_entrances_4x4x2\HiOmi1_SiteB_gap_entrance_map.png
+Saved: D:\shigatyousa\antigravity\drone_void_entrances_4x4x2\HiOmi1_SiteB_lateral_entrance_map.png
+Saved: D:\shigatyousa\antigravity\drone_void_entrances_4x4x2\HiOmi1_SiteB_combined_entrance_map.png
+
+==================================================================
+ 入り口抽出＆全マップ・LAS出力完了！ (D:\shigatyousa\antigravity\drone_void_entrances_4x4x2)
+==================================================================
+**********************
+Windows PowerShell transcript end
+End time: 20261205185928
+**********************

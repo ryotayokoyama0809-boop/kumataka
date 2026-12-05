@@ -24,7 +24,9 @@ $syncMap = @(
     @{ Src = "mapry_void_5x5x2";                   DstScript = "scripts\07_mapry_5x5x2";          DstRes = "results\07_mapry_5x5x2" },
     @{ Src = "mapry_void_4x4x2_full";              DstScript = "scripts\08_mapry_4x4x2_full";     DstRes = "results\08_mapry_4x4x2_full" },
     @{ Src = "drone_void_4x4x2_full";              DstScript = "scripts\09_drone_4x4x2_full";     DstRes = "results\09_drone_4x4x2_full" },
-    @{ Src = "drone_tree_species";                 DstScript = "scripts\10_drone_tree_species";   DstRes = "results\10_drone_tree_species" }
+    @{ Src = "drone_tree_species";                 DstScript = "scripts\10_drone_tree_species";   DstRes = "results\10_drone_tree_species" },
+    @{ Src = "drone_void_4x4x2_full_siteA_cut";    DstScript = "scripts\11_drone_4x4x2_siteA_cut"; DstRes = "results\11_drone_4x4x2_siteA_cut" },
+    @{ Src = "drone_void_entrances_4x4x2";         DstScript = "scripts\12_drone_entrances";      DstRes = "results\12_drone_entrances" }
 )
 
 foreach ($m in $syncMap) {

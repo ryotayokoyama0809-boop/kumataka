@@ -70,13 +70,24 @@ flowchart TD
    - **試行錯誤と棄却理由（`5×5×2` の限界）**: 当初、ドローン広域データのみで感度分析を行った際、`4×4×2`（`2.0×2.0×1.0m`）ではサイトAの最大ポケットが267万m³に繋がりすぎるように見えたため、一時 **`5×5×2`（`2.5×2.5×1.0m`）** を仮採用した。しかし、真の林内構造を捉えている地上LiDAR（`mapry`）に `5×5×2` を適用したところ、**実際にクマタカの狩り記録があるプロット（`1-1`, `1-3`, `2-1`）まで `0.0 m³` と判定されてしまい、生態学的事実と矛盾する（厳しすぎる）ことが判明**した。
    - **最終決定（`4×4×2` 統一基準の採用）**: クマタカの翼開長（約1.4〜1.6m）＋飛行余裕として妥当であり、かつ **`mapry` 上で狩り記録地点の空間構造を破綻なく定量化できた `4×4×2`（`0.2m〜樹冠`、`<=2.0m` 接続、10点未満微小ノイズ許容）** を両センサー共通の統一基準として採用した（ドローン側で広く連結する傾向は、上空照射による中下層遮蔽というセンサー特性として考察する）。
 
-| HiOmi (サイトA全域: 空隙率%) | HiOmi1 (サイトB全域: 空隙率%) |
+| HiOmi (サイトA全域: 空隙率% 5×5×2参考) | HiOmi1 (サイトB全域: 空隙率% 5×5×2参考) |
 |---|---|
-| ![HiOmi 空隙率マップ](results/05_drone_3d_pockets_5x5x2/HiOmi_SiteA_void_map.png) | ![HiOmi1 空隙率マップ](results/05_drone_3d_pockets_5x5x2/HiOmi1_SiteB_void_map.png) |
+| ![HiOmi 空隙率マップ](results/05_drone_3d_pockets/HiOmi_SiteA_void_map.png) | ![HiOmi1 空隙率マップ](results/05_drone_3d_pockets/HiOmi1_SiteB_void_map.png) |
 
-| HiOmi (サイトA全域: 体積強調マップ) | HiOmi1 (サイトB全域: 体積強調マップ) |
+| HiOmi (サイトA全域: 空隙率% 4×4×2確定版・エッジ10m除外) | HiOmi1 (サイトB全域: 空隙率% 4×4×2確定版) |
 |---|---|
-| ![HiOmi 体積強調マップ](results/05_drone_3d_pockets_5x5x2/HiOmi_SiteA_void_vol_impact_map.png) | ![HiOmi1 体積強調マップ](results/05_drone_3d_pockets_5x5x2/HiOmi1_SiteB_void_vol_impact_map.png) |
+| ![HiOmi 4x4x2確定 空隙率](results/11_drone_4x4x2_siteA_cut/HiOmi_SiteA_void_map.png) | ![HiOmi1 4x4x2確定 空隙率](results/09_drone_4x4x2_full/HiOmi1_SiteB_void_map.png) |
+
+| HiOmi (サイトA全域: 体積標準 4×4×2確定版) | HiOmi1 (サイトB全域: 体積強調 4×4×2確定版) |
+|---|---|
+| ![HiOmi 4x4x2確定 体積標準](results/11_drone_4x4x2_siteA_cut/HiOmi_SiteA_void_vol_standard_map.png) | ![HiOmi1 4x4x2確定 体積強調](results/09_drone_4x4x2_full/HiOmi1_SiteB_void_vol_impact_map.png) |
+
+3. **林内進入入口抽出（樹冠ギャップ入口 ＋ 斜面・林縁の横向き入口、エッジ10m除外）**:
+   - `4×4×2 full` の連続空隙に直接接続する進入経路を抽出。`HiOmi`（サイトA）でギャップ入口 `245` メッシュ・横向き入口 `148` メッシュ・両方 `219` メッシュ、`HiOmi1`（サイトB）でギャップ入口 `92`・横向き入口 `64`・両方 `119` メッシュを検出。
+
+| HiOmi (サイトA: 林内進入入口統合マップ) | HiOmi1 (サイトB: 林内進入入口統合マップ) |
+|---|---|
+| ![HiOmi 入り口統合マップ](results/12_drone_entrances/HiOmi_SiteA_combined_entrance_map.png) | ![HiOmi1 入り口統合マップ](results/12_drone_entrances/HiOmi1_SiteB_combined_entrance_map.png) |
 
 ---
 
@@ -85,7 +96,7 @@ UAV点群の **RGB色（正規化緑度 `ExG`・明度）＋ 樹冠形状（CHM�
 
 | HiOmi (サイトA全域: 樹種判別) | HiOmi1 (サイトB全域: 樹種判別) |
 |---|---|
-| ![HiOmi 樹種マップ](results/08_drone_tree_species/HiOmi_SiteA_species_map.png) | ![HiOmi1 樹種マップ](results/08_drone_tree_species/HiOmi1_SiteB_species_map.png) |
+| ![HiOmi 樹種マップ](results/10_drone_tree_species/HiOmi_SiteA_species_map.png) | ![HiOmi1 樹種マップ](results/10_drone_tree_species/HiOmi1_SiteB_species_map.png) |
 
 ---
 
