@@ -21,3 +21,5 @@ Transcript started, output file is D:\shigatyousa\antigravity\drone_void_4x4x2_f
  広域UAV LiDAR (HiOmi / HiOmi1 全域) 3D連続空隙ポケット解析
  設定: Voxel=0.5m | Window=4x4x2 (2.0x2.0x1.0m) | 6近傍 | HAG>=0.2m
 ==================================================================
+
+  [HiOmi_SiteA 完了] 総林内空気=5,318,599.0m³ | 通過可能空隙=2,818,581.9m³ (52.99%) | 全ポケット数=39,859個 (地表到達=1,838個, 最大ポケット=2,671,651.3m³)
