@@ -155,12 +155,12 @@ if (-not $hasRemote) {
     if (![string]::IsNullOrWhiteSpace($repoUrl)) {
         git remote add origin $repoUrl.Trim()
         git branch -M main
-        git push -u origin main
+        git push -u origin main --force
         Write-Host "`n[完了] GitHubへのPushが完了しました！" -ForegroundColor Green
     } else {
         Write-Host "`n[OK] ローカルGitリポジトリへのコミットまで完了しました。後でもう一度このバッチを実行すればいつでもPushできます！" -ForegroundColor Green
     }
 } else {
-    git push -u origin main
+    git push -u origin main --force
     Write-Host "`n[完了] GitHubへの最新更新Pushが完了しました！" -ForegroundColor Green
 }
