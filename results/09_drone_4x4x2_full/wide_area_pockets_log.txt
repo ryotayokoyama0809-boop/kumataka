@@ -1,0 +1,23 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261205173611
+Username: LAPTOP-5N7UIMRA\yyyok
+RunAs User: LAPTOP-5N7UIMRA\yyyok
+Configuration Name: 
+Machine: LAPTOP-5N7UIMRA (Microsoft Windows NT 10.0.26300.0)
+Host Application: powershell.exe -NoProfile -ExecutionPolicy Bypass -File D:\shigatyousa\antigravity\drone_void_4x4x2_full\run_drone_4x4x2_full.ps1
+Process ID: 2728
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is D:\shigatyousa\antigravity\drone_void_4x4x2_full\wide_area_pockets_log.txt
+==================================================================
+ 広域UAV LiDAR (HiOmi / HiOmi1 全域) 3D連続空隙ポケット解析
+ 設定: Voxel=0.5m | Window=4x4x2 (2.0x2.0x1.0m) | 6近傍 | HAG>=0.2m
+==================================================================

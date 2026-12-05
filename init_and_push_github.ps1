@@ -19,7 +19,12 @@ $syncMap = @(
     @{ Src = "understory_analysis_v2_vrm3x3";      DstScript = "scripts\03_understory_and_vrm\v2_vrm3x3"; DstRes = "results\03_understory_vrm" },
     @{ Src = "understory_analysis_v3_surface_vrm"; DstScript = "scripts\03_understory_and_vrm\v3_surface"; DstRes = "results\03_understory_vrm" },
     @{ Src = "drone_comparison";                   DstScript = "scripts\04_drone_vs_mapry";       DstRes = "results\04_drone_vs_mapry" },
-    @{ Src = "drone_void_3d_pockets";              DstScript = "scripts\05_drone_3d_pockets";     DstRes = "results\05_drone_3d_pockets" }
+    @{ Src = "drone_void_3d_pockets";              DstScript = "scripts\05_drone_3d_pockets";     DstRes = "results\05_drone_3d_pockets" },
+    @{ Src = "drone_void_3d_pockets_4x4x2";        DstScript = "scripts\06_drone_3d_pockets_4x4x2"; DstRes = "results\06_drone_3d_pockets_4x4x2" },
+    @{ Src = "mapry_void_5x5x2";                   DstScript = "scripts\07_mapry_5x5x2";          DstRes = "results\07_mapry_5x5x2" },
+    @{ Src = "mapry_void_4x4x2_full";              DstScript = "scripts\08_mapry_4x4x2_full";     DstRes = "results\08_mapry_4x4x2_full" },
+    @{ Src = "drone_void_4x4x2_full";              DstScript = "scripts\09_drone_4x4x2_full";     DstRes = "results\09_drone_4x4x2_full" },
+    @{ Src = "drone_tree_species";                 DstScript = "scripts\10_drone_tree_species";   DstRes = "results\10_drone_tree_species" }
 )
 
 foreach ($m in $syncMap) {
