@@ -1,0 +1,41 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261126013944
+Username: LAPTOP-5N7UIMRA\yyyok
+RunAs User: LAPTOP-5N7UIMRA\yyyok
+Configuration Name: 
+Machine: LAPTOP-5N7UIMRA (Microsoft Windows NT 10.0.26200.0)
+Host Application: powershell.exe -NoProfile -ExecutionPolicy Bypass -File D:\shigatyousa\antigravity\analysis_v13_perch_chain\run_v13_perch.ps1
+Process ID: 52504
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is D:\shigatyousa\antigravity\analysis_v13_perch_chain\run_v13_perch_log.txt
+==========================================================
+ 止まり木(パーチ) 超高精度抽出プログラム v13
+ 条件: 地上>=3.0m / 密度>=15点 / 端1m除外 / 上部25cm直上クリア / 下部0.5-1.5mクリア / 長さ>=1.0m直線
+==========================================================
+  Plot1 (1-1): 全候補=1424 -> 3m以上=1424 -> 高密度=1424 -> 端1m除外=937 -> 上部50cmクリア=470 -> [長さ>=2m有効] 42ボクセル (5本, 有効率24.1%, 平均高11.57m)
+  Plot2 (1-2): 全候補=959 -> 3m以上=959 -> 高密度=959 -> 端1m除外=548 -> 上部50cmクリア=268 -> [長さ>=2m有効] 53ボクセル (5本, 有効率100.0%, 平均高9.51m)
+  Plot3 (1-3): 全候補=1034 -> 3m以上=1034 -> 高密度=1034 -> 端1m除外=686 -> 上部50cmクリア=407 -> [長さ>=2m有効] 0ボクセル (0本, 有効率0.0%, 平均高0.00m)
+  Plot4 (1-4): 全候補=1415 -> 3m以上=1415 -> 高密度=1415 -> 端1m除外=941 -> 上部50cmクリア=440 -> [長さ>=2m有効] 45ボクセル (4本, 有効率59.2%, 平均高8.78m)
+  Plot5 (2-1): 全候補=1514 -> 3m以上=1514 -> 高密度=1514 -> 端1m除外=887 -> 上部50cmクリア=548 -> [長さ>=2m有効] 95ボクセル (4本, 有効率54.3%, 平均高22.88m)
+  Plot6 (2-2): 全候補=1065 -> 3m以上=1065 -> 高密度=1065 -> 端1m除外=627 -> 上部50cmクリア=313 -> [長さ>=2m有効] 16ボクセル (2本, 有効率22.2%, 平均高4.43m)
+  Plot7 (2-3): 全候補=1579 -> 3m以上=1579 -> 高密度=1579 -> 端1m除外=1054 -> 上部50cmクリア=658 -> [長さ>=2m有効] 0ボクセル (0本, 有効率0.0%, 平均高0.00m)
+  Plot8 (2-4): 全候補=2104 -> 3m以上=2104 -> 高密度=2104 -> 端1m除外=1366 -> 上部50cmクリア=759 -> [長さ>=2m有効] 270ボクセル (11本, 有効率93.1%, 平均高10.53m)
+
+==========================================================
+ 止まり木 超高精度抽出 (v13) 完了！
+ 結果CSV: D:\shigatyousa\antigravity\analysis_v13_perch_chain\summary_v13_perch_strict.csv
+ LAS出力先: D:\shigatyousa\antigravity\analysis_v13_perch_chain\las_cloudcompare
+==========================================================
+**********************
+Windows PowerShell transcript end
+End time: 20261126014111
+**********************

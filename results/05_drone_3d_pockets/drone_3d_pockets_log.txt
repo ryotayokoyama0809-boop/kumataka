@@ -1,0 +1,40 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261205140000
+Username: LAPTOP-5N7UIMRA\yyyok
+RunAs User: LAPTOP-5N7UIMRA\yyyok
+Configuration Name: 
+Machine: LAPTOP-5N7UIMRA (Microsoft Windows NT 10.0.26300.0)
+Host Application: powershell.exe -NoProfile -ExecutionPolicy Bypass -File D:\shigatyousa\antigravity\drone_void_3d_pockets\run_drone_3d_pockets.ps1
+Process ID: 8292
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is D:\shigatyousa\antigravity\drone_void_3d_pockets\drone_3d_pockets_log.txt
+==========================================================
+ UAV LiDAR 3D連続空隙ポケット解析 (Configuration Space方式)
+ パラメータ: Voxel=0.5m | Window=5x5x2 (2.5x2.5x1.0m) | 6近傍 | 下限HAG>=0.2m
+==========================================================
+  Plot 1-1: 総空気=1345.0m³ | 通過可能空隙=271.3m³ (20.2%) | クラスタ数=7個 (最大ポケット=271.3m³, 占有率=100.0%)
+  Plot 1-2: 総空気=647.1m³ | 通過可能空隙=74.4m³ (11.5%) | クラスタ数=7個 (最大ポケット=68.1m³, 占有率=91.6%)
+  Plot 1-3: 総空気=783.4m³ | 通過可能空隙=0.0m³ (0.0%) | クラスタ数=6個 (最大ポケット=0.0m³, 占有率=0.0%)
+  Plot 1-4: 総空気=704.0m³ | 通過可能空隙=150.3m³ (21.3%) | クラスタ数=3個 (最大ポケット=150.3m³, 占有率=100.0%)
+  Plot 2-2: 総空気=662.8m³ | 通過可能空隙=0.0m³ (0.0%) | クラスタ数=1個 (最大ポケット=0.0m³, 占有率=0.0%)
+  Plot 2-3: 総空気=798.3m³ | 通過可能空隙=0.0m³ (0.0%) | クラスタ数=4個 (最大ポケット=0.0m³, 占有率=0.0%)
+  Plot 2-4: ドローン点群なし (pts=0)
+
+==========================================================
+ 3D空隙ポケット解析完了！
+ サマリーCSV : D:\shigatyousa\antigravity\drone_void_3d_pockets\plot_pockets_summary.csv
+ クラスタ詳細: D:\shigatyousa\antigravity\drone_void_3d_pockets\clusters_detail.csv
+==========================================================
+**********************
+Windows PowerShell transcript end
+End time: 20261205140306
+**********************

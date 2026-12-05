@@ -1,0 +1,32 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261128162623
+Username: LAPTOP-5N7UIMRA\yyyok
+RunAs User: LAPTOP-5N7UIMRA\yyyok
+Configuration Name: 
+Machine: LAPTOP-5N7UIMRA (Microsoft Windows NT 10.0.26200.0)
+Host Application: powershell.exe -NoProfile -ExecutionPolicy Bypass -File D:\shigatyousa\antigravity\understory_analysis_v3_surface_vrm\analyze_surface_vrm.ps1
+Process ID: 11620
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is D:\shigatyousa\antigravity\understory_analysis_v3_surface_vrm\surface_vrm_log.txt
+==========================================================
+ 0-0.2m 地表遮蔽表面 VRM (5cm / 10cm解像度・3x3移動窓) 解析
+==========================================================
+  Plot 1-1: [10cm×3x3 (30cm窓)] 平均=0.02077, 中央=0.01295, 5%トリム=0.01707 | [5cm×3x3 (15cm窓)] 平均=0.02588, 中央=0.01467, 5%トリム=0.01952
+  Plot 1-2: [10cm×3x3 (30cm窓)] 平均=0.01164, 中央=0.00681, 5%トリム=0.00901 | [5cm×3x3 (15cm窓)] 平均=0.01472, 中央=0.00901, 5%トリム=0.01155
+
+==========================================================
+ 0-0.2m 地表遮蔽表面 VRM 解析完了！ CSV: D:\shigatyousa\antigravity\understory_analysis_v3_surface_vrm\surface_02_vrm_results.csv
+==========================================================
+**********************
+Windows PowerShell transcript end
+End time: 20261128162628
+**********************

@@ -1,0 +1,3 @@
+﻿Plot,Area_m2,Pts_0_02m,Density_0_02m_pts_m2,Vox5cm_0_02m_per_m2,Cover_0_02m_Pct,Terrain_VRM,Roughness_StdZ_m,Pts_02_13m,UnderstoryCover_02_13m_Pct,Density_02_13m_pts_m2,MeanSlope_deg,P90Slope_deg,MeanAspect_deg
+1-1,95.7,3798825,39700.3,1390.7,99.54,0.07921,0.0695,710495,22.66,7425.2,42.0,58.4,159.2
+1-2,89.8,6852466,76350.6,1400.8,99.93,0.02337,0.0627,1351184,35.79,15055.0,35.8,52.2,135.3

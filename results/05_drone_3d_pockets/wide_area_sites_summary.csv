@@ -1,0 +1,3 @@
+﻿Site,Tile_Count,Total_Pts,Total_ForestAir_m3,Total_PassableVoid_m3,PassableVoid_Pct,Total_Clusters,GroundReach_Clusters,Max_Cluster_Vol_m3
+HiOmi_SiteA,26,1028279587,5318599.0,2122335.6,39.90,30408,1344,817397.6
+HiOmi1_SiteB,13,580345581,2656092.3,1026820.4,38.66,14938,516,829246.9

@@ -1,0 +1,33 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261125192609
+Username: LAPTOP-5N7UIMRA\yyyok
+RunAs User: LAPTOP-5N7UIMRA\yyyok
+Configuration Name: 
+Machine: LAPTOP-5N7UIMRA (Microsoft Windows NT 10.0.26200.0)
+Host Application: powershell.exe -NoProfile -ExecutionPolicy Bypass -File D:\shigatyousa\antigravity\analysis_v9_perch_refined\run_v9_perch.ps1
+Process ID: 43668
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is D:\shigatyousa\antigravity\analysis_v9_perch_refined\run_v9_perch_log.txt
+=====================================================
+ 止まり木(パーチ) 高精度抽出プログラム v9
+ (ギャップ補完 + 横長さ2.0m/1.5m連続 + PCA直線性フィルター)
+=====================================================
+
+=====================================================
+ 止まり木 高精度抽出 (長さ2.0m連続+直線性) 完了！
+ 結果CSV: D:\shigatyousa\antigravity\analysis_v9_perch_refined\summary_v9_perch_refined.csv
+ LAS出力先: D:\shigatyousa\antigravity\analysis_v9_perch_refined\las_cloudcompare
+=====================================================
+**********************
+Windows PowerShell transcript end
+End time: 20261125192612
+**********************

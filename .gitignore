@@ -1,0 +1,21 @@
+# 大容量点群・GISバイナリデータを除外 (GitHub 100MB制限対策)
+*.las
+*.laz
+*.ply
+*.obj
+*.bin
+*.shp
+*.shx
+*.dbf
+*.prj
+*.asc
+*.tif
+*.tiff
+*_voxel_*.csv
+*_perch_v3_*.csv
+
+# 一時ファイル・OS生成ファイル
+Thumbs.db
+.DS_Store
+*.tmp
+*.bak
