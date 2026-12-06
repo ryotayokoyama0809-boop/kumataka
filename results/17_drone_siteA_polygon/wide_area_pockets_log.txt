@@ -1,12 +1,12 @@
 ﻿**********************
 Windows PowerShell transcript start
-Start time: 20261206144500
+Start time: 20261206150035
 Username: LAPTOP-5N7UIMRA\yyyok
 RunAs User: LAPTOP-5N7UIMRA\yyyok
 Configuration Name: 
 Machine: LAPTOP-5N7UIMRA (Microsoft Windows NT 10.0.26300.0)
 Host Application: powershell -NoProfile -ExecutionPolicy Bypass -File D:\shigatyousa\antigravity\drone_void_4x4x2_full_siteA_polygon\run_siteA_polygon_4x4x2.ps1
-Process ID: 27444
+Process ID: 31804
 PSVersion: 5.1.26100.9818
 PSEdition: Desktop
 PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
@@ -21,131 +21,28 @@ Transcript started, output file is D:\shigatyousa\antigravity\drone_void_4x4x2_f
  広域UAV LiDAR (HiOmi / HiOmi1 全域) 3D連続空隙ポケット解析
  設定: Voxel=0.5m | Window=4x4x2 (2.0x2.0x1.0m) | 6近傍 | HAG>=0.2m
 ==================================================================
-Add-Type : c:\Users\yyyok\AppData\Local\Temp\wgrsvlpp.0.cs(7) : エラーとしての警告: 'System' の using ディレクティブは、この名前空間で既に使用されています。
-
-c:\Users\yyyok\AppData\Local\Temp\wgrsvlpp.0.cs(6) : 
-
-c:\Users\yyyok\AppData\Local\Temp\wgrsvlpp.0.cs(7) : >>> using System;
-
-c:\Users\yyyok\AppData\Local\Temp\wgrsvlpp.0.cs(8) : using System.Collections.Generic;
-
-At line:654 char:1
+PS>TerminatingError(Add-Type): "Cannot add type. The type name 'KmlPolygonClipper' already exists."
+Add-Type : Cannot add type. The type name 'KmlPolygonClipper' already exists.
+At line:650 char:1
 + Add-Type -TypeDefinition $csharp -Language CSharp
 + ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : InvalidData: (Microsoft.Power...peCompilerError:AddTypeCompilerError) [Add-Type], Exceptio
-n
-    + FullyQualifiedErrorId : SOURCE_CODE_ERROR,Microsoft.PowerShell.Commands.AddTypeCommand
-Add-Type : c:\Users\yyyok\AppData\Local\Temp\wgrsvlpp.0.cs(7) : エラーとしての警告: 'System' の using ディレクティブは、この名前空間で既に使用されています。
-
-c:\Users\yyyok\AppData\Local\Temp\wgrsvlpp.0.cs(6) :
-
-c:\Users\yyyok\AppData\Local\Temp\wgrsvlpp.0.cs(7) : >>> using System;
-
-c:\Users\yyyok\AppData\Local\Temp\wgrsvlpp.0.cs(8) : using System.Collections.Generic;
-
-At line:654 char:1
+    + CategoryInfo          : InvalidOperation: (KmlPolygonClipper:String) [Add-Type], Exception
+    + FullyQualifiedErrorId : TYPE_ALREADY_EXISTS,Microsoft.PowerShell.Commands.AddTypeCommand
+Add-Type : Cannot add type. The type name 'KmlPolygonClipper' already exists.
+At line:650 char:1
 + Add-Type -TypeDefinition $csharp -Language CSharp
 + ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : InvalidData: (Microsoft.Power...peCompilerError:AddTypeCompilerError) [Add-Type], Except
-   ion
-    + FullyQualifiedErrorId : SOURCE_CODE_ERROR,Microsoft.PowerShell.Commands.AddTypeCommand
-
-Add-Type : c:\Users\yyyok\AppData\Local\Temp\wgrsvlpp.0.cs(8) : エラーとしての警告: 'System.Collections.Generic' の using ディレクティブは
-、この名前空間で既に使用されています。
-
-c:\Users\yyyok\AppData\Local\Temp\wgrsvlpp.0.cs(7) : using System;
-
-c:\Users\yyyok\AppData\Local\Temp\wgrsvlpp.0.cs(8) : >>> using System.Collections.Generic;
-
-c:\Users\yyyok\AppData\Local\Temp\wgrsvlpp.0.cs(9) : using System.Globalization;
-
-At line:654 char:1
-+ Add-Type -TypeDefinition $csharp -Language CSharp
-+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : InvalidData: (Microsoft.Power...peCompilerError:AddTypeCompilerError) [Add-Type], Exceptio
-n
-    + FullyQualifiedErrorId : SOURCE_CODE_ERROR,Microsoft.PowerShell.Commands.AddTypeCommand
-Add-Type : c:\Users\yyyok\AppData\Local\Temp\wgrsvlpp.0.cs(8) : エラーとしての警告: 'System.Collections.Generic' の using ディレクティブ
-は、この名前空間で既に使用されています。
-
-c:\Users\yyyok\AppData\Local\Temp\wgrsvlpp.0.cs(7) : using System;
-
-c:\Users\yyyok\AppData\Local\Temp\wgrsvlpp.0.cs(8) : >>> using System.Collections.Generic;
-
-c:\Users\yyyok\AppData\Local\Temp\wgrsvlpp.0.cs(9) : using System.Globalization;
-
-At line:654 char:1
-+ Add-Type -TypeDefinition $csharp -Language CSharp
-+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : InvalidData: (Microsoft.Power...peCompilerError:AddTypeCompilerError) [Add-Type], Except
-   ion
-    + FullyQualifiedErrorId : SOURCE_CODE_ERROR,Microsoft.PowerShell.Commands.AddTypeCommand
-
-Add-Type : c:\Users\yyyok\AppData\Local\Temp\wgrsvlpp.0.cs(9) : エラーとしての警告: 'System.Globalization' の using ディレクティブは、この名前空
-間で既に使用されています。
-
-c:\Users\yyyok\AppData\Local\Temp\wgrsvlpp.0.cs(8) : using System.Collections.Generic;
-
-c:\Users\yyyok\AppData\Local\Temp\wgrsvlpp.0.cs(9) : >>> using System.Globalization;
-
-c:\Users\yyyok\AppData\Local\Temp\wgrsvlpp.0.cs(10) : 
-
-At line:654 char:1
-+ Add-Type -TypeDefinition $csharp -Language CSharp
-+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : InvalidData: (Microsoft.Power...peCompilerError:AddTypeCompilerError) [Add-Type], Exceptio
-n
-    + FullyQualifiedErrorId : SOURCE_CODE_ERROR,Microsoft.PowerShell.Commands.AddTypeCommand
-Add-Type : c:\Users\yyyok\AppData\Local\Temp\wgrsvlpp.0.cs(9) : エラーとしての警告: 'System.Globalization' の using ディレクティブは、この名前
-空間で既に使用されています。
-
-c:\Users\yyyok\AppData\Local\Temp\wgrsvlpp.0.cs(8) : using System.Collections.Generic;
-
-c:\Users\yyyok\AppData\Local\Temp\wgrsvlpp.0.cs(9) : >>> using System.Globalization;
-
-c:\Users\yyyok\AppData\Local\Temp\wgrsvlpp.0.cs(10) :
-
-At line:654 char:1
-+ Add-Type -TypeDefinition $csharp -Language CSharp
-+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : InvalidData: (Microsoft.Power...peCompilerError:AddTypeCompilerError) [Add-Type], Except
-   ion
-    + FullyQualifiedErrorId : SOURCE_CODE_ERROR,Microsoft.PowerShell.Commands.AddTypeCommand
-
->> TerminatingError(Add-Type): "Cannot add type. Compilation errors occurred."
-Add-Type : Cannot add type. Compilation errors occurred.
-At line:654 char:1
-+ Add-Type -TypeDefinition $csharp -Language CSharp
-+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : InvalidData: (:) [Add-Type], InvalidOperationException
-    + FullyQualifiedErrorId : COMPILER_ERRORS,Microsoft.PowerShell.Commands.AddTypeCommand
-Add-Type : Cannot add type. Compilation errors occurred.
-At line:654 char:1
-+ Add-Type -TypeDefinition $csharp -Language CSharp
-+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : InvalidData: (:) [Add-Type], InvalidOperationException
-    + FullyQualifiedErrorId : COMPILER_ERRORS,Microsoft.PowerShell.Commands.AddTypeCommand
+    + CategoryInfo          : InvalidOperation: (KmlPolygonClipper:String) [Add-Type], Exception
+    + FullyQualifiedErrorId : TYPE_ALREADY_EXISTS,Microsoft.PowerShell.Commands.AddTypeCommand
 
 [OK] KMLポリゴンリング登録: 8 個
-Unable to find type [WideAreaVoidAnalyzer].
-At line:663 char:8
-+ $msg = [WideAreaVoidAnalyzer]::ProcessSite("HiOmi_SiteA", [uint16]1,  ...
-+        ~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : InvalidOperation: (WideAreaVoidAnalyzer:TypeName) [], RuntimeException
-    + FullyQualifiedErrorId : TypeNotFound
-Unable to find type [WideAreaVoidAnalyzer].
-At line:663 char:8
-+ $msg = [WideAreaVoidAnalyzer]::ProcessSite("HiOmi_SiteA", [uint16]1,  ...
-+        ~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : InvalidOperation: (WideAreaVoidAnalyzer:TypeName) [], RuntimeException
-    + FullyQualifiedErrorId : TypeNotFound
 
-
+  [HiOmi_SiteA 完了] 総林内空気=0.0m³ | 通過可能空隙=0.0m³ (0.00%) | 全ポケット数=0個 (地表到達=0個, 最大ポケット=0.0m³)
 ==================================================================
  広域ドローン (HiOmi / HiOmi1 全域) 解析完了！
  全体サマリー: D:\shigatyousa\antigravity\drone_void_4x4x2_full_siteA_polygon\wide_area_sites_summary.csv
 ==================================================================
 **********************
 Windows PowerShell transcript end
-End time: 20261206144501
+End time: 20261206150427
 **********************

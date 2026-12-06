@@ -1,60 +1,39 @@
 ﻿$ErrorActionPreference = "Continue"
 $OutputEncoding = [System.Text.Encoding]::UTF8
 $rootDir = Split-Path -Parent $PSScriptRoot
-$srcWide = Join-Path $rootDir "drone_void_3d_pockets\run_wide_area_hiomi_pockets.ps1"
 $srcMap  = Join-Path $rootDir "drone_void_3d_pockets\plot_wide_area_map.ps1"
 
-# 1. 君ヶ畑_ポリゴン (.kml) を読み込み (NetworkLinkの場合はリンク先KMLを取得)
-$kmlFile = Get-ChildItem -Path $rootDir -Filter "*君ヶ畑*ポリゴン*.kml" -ErrorAction SilentlyContinue | Select-Object -First 1
-if (-not $kmlFile) {
-    Write-Host "[ERROR] 君ヶ畑_ポリゴン.kml が見つかりませんでした。" -ForegroundColor Red
-    exit 1
-}
-Write-Host "[OK] KML検出: $($kmlFile.FullName)" -ForegroundColor Green
-
-[xml]$kmlXml = Get-Content $kmlFile.FullName -Raw -Encoding UTF8
-$coordNodes = $kmlXml.SelectNodes("//*[local-name()='coordinates']")
-if ($coordNodes.Count -eq 0) {
-    $hrefNode = $kmlXml.SelectSingleNode("//*[local-name()='NetworkLink']//*[local-name()='href']")
-    if ($hrefNode -and $hrefNode.InnerText) {
-        $url = $hrefNode.InnerText.Trim()
-        Write-Host "[INFO] Google My Maps NetworkLink を取得中: $url" -ForegroundColor Cyan
-        try {
-            $wc = New-Object System.Net.WebClient
-            $wc.Encoding = [System.Text.Encoding]::UTF8
-            $rawKml2 = $wc.DownloadString($url)
-            $resolvedPath = Join-Path $PSScriptRoot "kimigahata_resolved.kml"
-            [System.IO.File]::WriteAllText($resolvedPath, $rawKml2, [System.Text.Encoding]::UTF8)
-            [xml]$kmlXml = $rawKml2
-            $coordNodes = $kmlXml.SelectNodes("//*[local-name()='coordinates']")
-        } catch {
-            Write-Host "[ERROR] NetworkLink のダウンロードに失敗しました: $_" -ForegroundColor Red
-            Write-Host "Googleマイマップで『KMLとしてエクスポート』（ネットワークリンクではない本体）で保存してください。" -ForegroundColor Yellow
-            exit 1
+# 1. KML読み込み (kimigahata_resolved.kml があればそれを使用、なければ NetworkLink から取得)
+$resolvedKml = Join-Path $PSScriptRoot "kimigahata_resolved.kml"
+if (!(Test-Path $resolvedKml)) {
+    $kmlFile = Get-ChildItem -Path $rootDir -Filter "*君ヶ畑*ポリゴン*.kml" -ErrorAction SilentlyContinue | Select-Object -First 1
+    if ($kmlFile) {
+        [xml]$kx = Get-Content $kmlFile.FullName -Raw -Encoding UTF8
+        $cn = $kx.SelectNodes("//*[local-name()='coordinates']")
+        if ($cn.Count -gt 0) {
+            Copy-Item $kmlFile.FullName $resolvedKml -Force
+        } else {
+            $href = $kx.SelectSingleNode("//*[local-name()='NetworkLink']//*[local-name()='href']")
+            if ($href) {
+                $wc = New-Object System.Net.WebClient; $wc.Encoding = [System.Text.Encoding]::UTF8
+                [System.IO.File]::WriteAllText($resolvedKml, $wc.DownloadString($href.InnerText.Trim()), [System.Text.Encoding]::UTF8)
+            }
         }
     }
 }
+if (!(Test-Path $resolvedKml)) { Write-Host "[ERROR] KMLが見つかりません。" -ForegroundColor Red; exit 1 }
+[xml]$kmlXml = Get-Content $resolvedKml -Raw -Encoding UTF8
+$coordNodes = $kmlXml.SelectNodes("//*[local-name()='coordinates']")
 
-if ($coordNodes.Count -eq 0) {
-    Write-Host "[ERROR] KML内にポリゴン座標 (<coordinates>) が見つかりませんでした。" -ForegroundColor Red
-    exit 1
-}
-
-# 元タイル (手動 _cnoise / cut / town を使わないオリジナル) を取得
-$siteADir = Join-Path $rootDir "HiOmi\lidars\terra_las_1_4"
-$tiles = @(Get-ChildItem -Path $siteADir -Filter "*.las" | Where-Object { $_.BaseName -notmatch '_cnoise$|town|cut' } | Select-Object -ExpandProperty FullName)
-Write-Host ("[OK] 元タイル数: {0} 枚 (KMLポリゴン外を自動除外して解析します)" -f $tiles.Count) -ForegroundColor Cyan
-
-# C# ポリゴンクリッパー (KML座標をUTM53Nへ変換して保持)
-$polyHelper = @"
+# 2. C# ポリゴン判定 (1回のみコンパイル)
+$polyCs = @"
 using System;
 using System.Collections.Generic;
 using System.Globalization;
 
-public class KmlPolygonClipper
+public class KmlPolyClip2
 {
-    public static List<double[]> RingsUtm53N = new List<double[]>();
-
+    public static List<double[]> Rings = new List<double[]>();
     public static void LatLonToUtm53N(double latDeg, double lonDeg, out double easting, out double northing)
     {
         double a = 6378137.0, f = 1.0 / 298.257223563, k0 = 0.9996;
@@ -71,8 +50,7 @@ public class KmlPolygonClipper
         easting = 500000.0 + k0 * N * (A + (1 - T + C) * A * A * A / 6.0 + (5 - 18 * T + T * T + 72 * C - 58 * ep2) * Math.Pow(A, 5) / 120.0);
         northing = k0 * (M + N * tanL * (A * A / 2.0 + (5 - T + 9 * C + 4 * C * C) * Math.Pow(A, 4) / 24.0 + (61 - 58 * T + T * T + 600 * C - 330 * ep2) * Math.Pow(A, 6) / 720.0));
     }
-
-    public static void AddRingFromCoordText(string coordText)
+    public static void AddRing(string coordText)
     {
         var tokens = coordText.Split(new[] { ' ', '\t', '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries);
         var pts = new List<double>();
@@ -82,17 +60,15 @@ public class KmlPolygonClipper
             if (parts.Length < 2) continue;
             double lon = double.Parse(parts[0], CultureInfo.InvariantCulture);
             double lat = double.Parse(parts[1], CultureInfo.InvariantCulture);
-            double ux, uy;
-            LatLonToUtm53N(lat, lon, out ux, out uy);
+            double ux, uy; LatLonToUtm53N(lat, lon, out ux, out uy);
             pts.Add(ux); pts.Add(uy);
         }
-        if (pts.Count >= 6) RingsUtm53N.Add(pts.ToArray());
+        if (pts.Count >= 6) Rings.Add(pts.ToArray());
     }
-
-    public static bool PointInRings(double px, double py)
+    public static bool Inside(double px, double py)
     {
         bool inside = false;
-        foreach (var r in RingsUtm53N)
+        foreach (var r in Rings)
         {
             int n = r.Length / 2;
             for (int i = 0, j = n - 1; i < n; j = i++)
@@ -107,46 +83,32 @@ public class KmlPolygonClipper
     }
 }
 "@
-Add-Type -TypeDefinition $polyHelper -Language CSharp
-foreach ($cn in $coordNodes) {
-    [KmlPolygonClipper]::AddRingFromCoordText($cn.InnerText)
+Add-Type -TypeDefinition $polyCs -Language CSharp
+[KmlPolyClip2]::Rings.Clear()
+foreach ($cn in $coordNodes) { [KmlPolyClip2]::AddRing($cn.InnerText) }
+Write-Host ("[OK] KMLポリゴンリング読み込み: {0} 個" -f [KmlPolyClip2]::Rings.Count) -ForegroundColor Green
+
+# 3. 解析済みサイトA元データ (drone_void_4x4x2_full) をポリゴン内側のみでクリップ
+$inCsv  = Join-Path $rootDir "drone_void_4x4x2_full\HiOmi_SiteA_10m_grid_map.csv"
+$outCsv = Join-Path $PSScriptRoot "HiOmi_SiteA_10m_grid_map.csv"
+$rows = Import-Csv $inCsv
+$kept = @()
+foreach ($r in $rows) {
+    if ([KmlPolyClip2]::Inside([double]$r.Grid10m_Center_UTM_X, [double]$r.Grid10m_Center_UTM_Y)) {
+        $kept += $r
+    }
 }
-Write-Host ("[OK] KMLポリゴンリング読み込み完了: {0} 個" -f [KmlPolygonClipper]::RingsUtm53N.Count) -ForegroundColor Green
+$kept | Export-Csv -Path $outCsv -NoTypeInformation -Encoding UTF8
 
-$c2 = (Get-Content $srcWide -Raw -Encoding UTF8) -replace '\$WIN_XY\s*=\s*5', '$WIN_XY = 4'
-$c2 = $c2 -replace '\$MIN_HAG\s*=\s*[0-9\.]+', '$MIN_HAG = 0.2'
-$c2 = $c2 -replace '<= 2\.5', '<= 2.0'
-$c2 = $c2 -replace '\$PSScriptRoot', "'$PSScriptRoot'"
+$sumAir  = ($kept | ForEach-Object { [double]$_.Total_ForestAir_m3 } | Measure-Object -Sum).Sum
+$sumVoid = ($kept | ForEach-Object { [double]$_.Passable_Void_Vol_m3 } | Measure-Object -Sum).Sum
+$maxVol  = ($kept | ForEach-Object { [double]$_.Passable_Void_Vol_m3 } | Measure-Object -Maximum).Maximum
+$pct     = if ($sumAir -gt 0) { $sumVoid * 100.0 / $sumAir } else { 0 }
 
-# KmlPolygonClipper を $csharp 内部に同居させ、1回の Add-Type でコンパイルする (重複 using を除去)
-$polyBody = $polyHelper -replace 'using\s+[^;]+;\s*', ''
-$c2 = $c2 -replace 'public class WideAreaVoidAnalyzer', ($polyBody + "`r`npublic class WideAreaVoidAnalyzer")
+$summary = "HiOmi_SiteA (KMLポリゴン自動クリップ): 残メッシュ=$($kept.Count)/$($rows.Count) | 総空気=$([math]::Round($sumAir,1))m3 | 通過可能空隙=$([math]::Round($sumVoid,1))m3 ($([math]::Round($pct,2))%) | 10m最大=$([math]::Round($maxVol,1))m3"
+Write-Host $summary -ForegroundColor Green
+[System.IO.File]::WriteAllText((Join-Path $PSScriptRoot "polygon_clip_summary.txt"), $summary, [System.Text.Encoding]::UTF8)
 
-# inRoiXY を KMLポリゴン内側判定に置き換え
-$c2 = $c2 -replace 'bool\[,\] inRoiXY = new bool\[nx, ny\];[\s\S]*?if \(!edge\) inRoiXY\[x, y\] = true;\s*\}', @'
-bool[,] inRoiXY = new bool[nx, ny];
-        for (int x = 4; x < nx - 4; x++) for (int y = 4; y < ny - 4; y++)
-        {
-            if (!validArea[x, y]) continue;
-            double wx = gMinX + (x + 0.5) * vsize;
-            double wy = gMinY + (y + 0.5) * vsize;
-            if (KmlPolygonClipper.PointInRings(wx, wy)) inRoiXY[x, y] = true;
-        }
-'@
-
-$c2 = $c2 -replace '\$sites = @\([\s\S]*?\$sumSw\.Close\(\)', @'
-foreach ($cn in $coordNodes) { [KmlPolygonClipper]::AddRingFromCoordText($cn.InnerText) }
-Write-Host ("[OK] KMLポリゴンリング登録: {0} 個" -f [KmlPolygonClipper]::RingsUtm53N.Count) -ForegroundColor Green
-$tilesSiteA = $tiles
-$msg = [WideAreaVoidAnalyzer]::ProcessSite("HiOmi_SiteA", [uint16]1, $tilesSiteA, `
-    $VOXEL_SIZE, $WIN_XY, $WIN_Z, $NEIGHBOR_MODE, $MIN_HAG, $MIN_SAVE_VOL, $PSScriptRoot, $sumSw)
-Write-Host "`n$msg`n" -ForegroundColor Green
-[System.GC]::Collect()
-$sumSw.Close()
-'@
-
-Invoke-Expression $c2
-
-Write-Host "`n=== マップ描画 (空隙率% / 体積標準 / 体積強調) ===" -ForegroundColor Cyan
+# 4. マップ描画
 $c3 = (Get-Content $srcMap -Raw -Encoding UTF8) -replace '\$PSScriptRoot', "'$PSScriptRoot'"
 Invoke-Expression $c3
