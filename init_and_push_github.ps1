@@ -26,7 +26,12 @@ $syncMap = @(
     @{ Src = "drone_void_4x4x2_full";              DstScript = "scripts\09_drone_4x4x2_full";     DstRes = "results\09_drone_4x4x2_full" },
     @{ Src = "drone_tree_species";                 DstScript = "scripts\10_drone_tree_species";   DstRes = "results\10_drone_tree_species" },
     @{ Src = "drone_void_4x4x2_full_siteA_cut";    DstScript = "scripts\11_drone_4x4x2_siteA_cut"; DstRes = "results\11_drone_4x4x2_siteA_cut" },
-    @{ Src = "drone_void_entrances_4x4x2";         DstScript = "scripts\12_drone_entrances";      DstRes = "results\12_drone_entrances" }
+    @{ Src = "drone_void_entrances_4x4x2";         DstScript = "scripts\12_drone_entrances";      DstRes = "results\12_drone_entrances" },
+    @{ Src = "drone_void_4x4x2_full_siteA_cnoise"; DstScript = "scripts\13_drone_siteA_cnoise";   DstRes = "results\13_drone_siteA_cnoise" },
+    @{ Src = "drone_void_4x4x2_full_edge_filtered"; DstScript = "scripts\14_drone_edge_filtered"; DstRes = "results\14_drone_edge_filtered" },
+    @{ Src = "drone_void_4x4x2_full_siteA_raw_edge_filtered"; DstScript = "scripts\15_drone_siteA_raw_filtered"; DstRes = "results\15_drone_siteA_raw_filtered" },
+    @{ Src = "drone_void_entrances_wada_v2";       DstScript = "scripts\16_drone_entrances_v2";   DstRes = "results\16_drone_entrances_v2" },
+    @{ Src = "drone_void_4x4x2_full_siteA_polygon"; DstScript = "scripts\17_drone_siteA_polygon"; DstRes = "results\17_drone_siteA_polygon" }
 )
 
 foreach ($m in $syncMap) {
