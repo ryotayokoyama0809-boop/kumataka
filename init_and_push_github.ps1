@@ -31,7 +31,8 @@ $syncMap = @(
     @{ Src = "drone_void_4x4x2_full_edge_filtered"; DstScript = "scripts\14_drone_edge_filtered"; DstRes = "results\14_drone_edge_filtered" },
     @{ Src = "drone_void_4x4x2_full_siteA_raw_edge_filtered"; DstScript = "scripts\15_drone_siteA_raw_filtered"; DstRes = "results\15_drone_siteA_raw_filtered" },
     @{ Src = "drone_void_entrances_wada_v2";       DstScript = "scripts\16_drone_entrances_v2";   DstRes = "results\16_drone_entrances_v2" },
-    @{ Src = "drone_void_4x4x2_full_siteA_polygon"; DstScript = "scripts\17_drone_siteA_polygon"; DstRes = "results\17_drone_siteA_polygon" }
+    @{ Src = "drone_void_4x4x2_full_siteA_polygon"; DstScript = "scripts\17_drone_siteA_polygon"; DstRes = "results\17_drone_siteA_polygon" },
+    @{ Src = "drone_void_4x4x2_full_poly_outer_filtered"; DstScript = "scripts\18_drone_poly_outer_filtered"; DstRes = "results\18_drone_poly_outer_filtered" }
 )
 
 foreach ($m in $syncMap) {
@@ -52,6 +53,37 @@ foreach ($m in $syncMap) {
 }
 
 Write-Host "[OK] 全スクリプト・結果CSV・グラフ画像の集約が完了しました。" -ForegroundColor Green
+
+# 1.2. results/ 内の未掲載PNG画像を自動検出し、README.md 末尾へ自動追記 (30分自動Push対応)
+$readmeFile = Join-Path $repoDir "README.md"
+if (Test-Path $readmeFile) {
+    $readmeRaw = Get-Content $readmeFile -Raw -Encoding UTF8
+    $allPngs = Get-ChildItem -Path (Join-Path $repoDir "results") -Recurse -Filter "*.png" -ErrorAction SilentlyContinue | Sort-Object FullName
+    $newPngs = @()
+    foreach ($png in $allPngs) {
+        $rel = ($png.FullName.Substring($repoDir.Length + 1)) -replace '\\', '/'
+        if ($readmeRaw -notmatch [regex]::Escape($rel)) {
+            $newPngs += $rel
+        }
+    }
+    if ($newPngs.Count -gt 0) {
+        $addSb = New-Object System.Text.StringBuilder
+        if ($readmeRaw -notmatch '## 🆕 自動追加された最新マップ一覧') {
+            [void]$addSb.AppendLine("")
+            [void]$addSb.AppendLine("---")
+            [void]$addSb.AppendLine("")
+            [void]$addSb.AppendLine("## 🆕 自動追加された最新マップ一覧")
+        }
+        foreach ($rel in $newPngs) {
+            $name = [System.IO.Path]::GetFileNameWithoutExtension($rel)
+            [void]$addSb.AppendLine("### $name (`$rel`)")
+            [void]$addSb.AppendLine("![$name]($rel)")
+            [void]$addSb.AppendLine("")
+        }
+        [System.IO.File]::WriteAllText($readmeFile, ($readmeRaw + $addSb.ToString()), [System.Text.Encoding]::UTF8)
+        Write-Host ("[OK] README.md に新規画像 {0} 枚を自動追記しました。" -f $newPngs.Count) -ForegroundColor Cyan
+    }
+}
 
 # 1.5. 全コード検証用 Markdown (docs/03_ALL_SOURCE_CODES.md) と HTML のコードボタンセクションを自動生成
 $codeItems = @(
