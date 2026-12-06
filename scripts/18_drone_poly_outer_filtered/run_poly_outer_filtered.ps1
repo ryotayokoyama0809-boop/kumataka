@@ -88,7 +88,7 @@ function Resolve-KmlRing($kmlPattern, $cacheName) {
     return [KmlOuterClip]::ParseLargestOuterRing($texts)
 }
 
-function Process-PolyOuterFiltered($inCsv, $outCsv, $ring, $label) {
+function Process-PolyOuterFiltered($inCsv, $outCsv, $ring, $label, $repSb) {
     if (!(Test-Path $inCsv)) { Write-Host "[Skip] Missing $inCsv" -ForegroundColor Yellow; return }
     $rows = Import-Csv $inCsv
     $vols = @($rows | ForEach-Object { [double]$_.Passable_Void_Vol_m3 } | Sort-Object)
@@ -98,6 +98,7 @@ function Process-PolyOuterFiltered($inCsv, $outCsv, $ring, $label) {
     $tukeyFence = $q3 + 1.5 * $iqr
 
     $kept = @(); $removedOutside = 0
+    $keptInfo = @()
     foreach ($r in $rows) {
         $ux = [double]$r.Grid10m_Center_UTM_X
         $uy = [double]$r.Grid10m_Center_UTM_Y
@@ -108,18 +109,31 @@ function Process-PolyOuterFiltered($inCsv, $outCsv, $ring, $label) {
             $removedOutside++
         } else {
             $kept += $r
+            $keptInfo += [PSCustomObject]@{ X=$ux; Y=$uy; Vol=$v; Inside=$isInside }
         }
     }
     $kept | Export-Csv -Path $outCsv -NoTypeInformation -Encoding UTF8
     $newMax = ($kept | ForEach-Object { [double]$_.Passable_Void_Vol_m3 } | Measure-Object -Maximum).Maximum
-    Write-Host ("[{0}] 元={1} -> 残={2} | ポリゴン外Tukey基準({3:F1}m3超)除外={4}個 | 最大={5:F1}m3" -f $label, $rows.Count, $kept.Count, $tukeyFence, $removedOutside, $newMax) -ForegroundColor Green
+    $msg = "[{0}] 元={1} -> 残={2} | Q1={3:F1}, Q3={4:F1}, IQR={5:F1}, Tukey基準={6:F1}m3 | ポリゴン外除外={7}個 | 残存最大={8:F1}m3" -f `
+        $label, $rows.Count, $kept.Count, $q1, $q3, $iqr, $tukeyFence, $removedOutside, $newMax
+    Write-Host $msg -ForegroundColor Green
+    [void]$repSb.AppendLine($msg)
+    $top5 = $keptInfo | Sort-Object Vol -Descending | Select-Object -First 5
+    foreach ($t in $top5) {
+        $posTag = if ($t.Inside) { "ポリゴン内" } else { "ポリゴン外" }
+        $tLine = "   Top: UTM=({0:F1}, {1:F1}) Vol={2:F1}m3 [{3}]" -f $t.X, $t.Y, $t.Vol, $posTag
+        Write-Host $tLine -ForegroundColor Cyan
+        [void]$repSb.AppendLine($tLine)
+    }
 }
 
 $ringA = Resolve-KmlRing "*君ヶ畑*ポリゴン*.kml" "kimigahata_resolved.kml"
 $ringB = Resolve-KmlRing "*南後谷*ポリゴン*.kml" "minamiushirodani_resolved.kml"
 
-Process-PolyOuterFiltered (Join-Path $rootDir "drone_void_4x4x2_full\HiOmi_SiteA_10m_grid_map.csv")  (Join-Path $PSScriptRoot "HiOmi_SiteA_10m_grid_map.csv")  $ringA "HiOmi (サイトA)"
-Process-PolyOuterFiltered (Join-Path $rootDir "drone_void_4x4x2_full\HiOmi1_SiteB_10m_grid_map.csv") (Join-Path $PSScriptRoot "HiOmi1_SiteB_10m_grid_map.csv") $ringB "HiOmi1 (サイトB)"
+$repSb = New-Object System.Text.StringBuilder
+Process-PolyOuterFiltered (Join-Path $rootDir "drone_void_4x4x2_full\HiOmi_SiteA_10m_grid_map.csv")  (Join-Path $PSScriptRoot "HiOmi_SiteA_10m_grid_map.csv")  $ringA "HiOmi (サイトA)" $repSb
+Process-PolyOuterFiltered (Join-Path $rootDir "drone_void_4x4x2_full\HiOmi1_SiteB_10m_grid_map.csv") (Join-Path $PSScriptRoot "HiOmi1_SiteB_10m_grid_map.csv") $ringB "HiOmi1 (サイトB)" $repSb
+[System.IO.File]::WriteAllText((Join-Path $PSScriptRoot "filter_report.txt"), $repSb.ToString(), [System.Text.Encoding]::UTF8)
 
 $c3 = (Get-Content $srcMap -Raw -Encoding UTF8) -replace '\$PSScriptRoot', "'$PSScriptRoot'"
 Invoke-Expression $c3
