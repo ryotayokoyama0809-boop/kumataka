@@ -67,17 +67,18 @@ public class KmlPolyClip2
     }
     public static bool Inside(double px, double py)
     {
+        if (Rings.Count == 0) return false;
+        // 最も点数の多い(または最大の)外縁ポリゴンのみを使用 (内部のポイント用小リングを無視)
+        double[] outer = Rings[0];
+        foreach (var r in Rings) { if (r.Length > outer.Length) outer = r; }
         bool inside = false;
-        foreach (var r in Rings)
+        int n = outer.Length / 2;
+        for (int i = 0, j = n - 1; i < n; j = i++)
         {
-            int n = r.Length / 2;
-            for (int i = 0, j = n - 1; i < n; j = i++)
-            {
-                double xi = r[i * 2], yi = r[i * 2 + 1];
-                double xj = r[j * 2], yj = r[j * 2 + 1];
-                if (((yi > py) != (yj > py)) && (px < (xj - xi) * (py - yi) / (yj - yi) + xi))
-                    inside = !inside;
-            }
+            double xi = outer[i * 2], yi = outer[i * 2 + 1];
+            double xj = outer[j * 2], yj = outer[j * 2 + 1];
+            if (((yi > py) != (yj > py)) && (px < (xj - xi) * (py - yi) / (yj - yi) + xi))
+                inside = !inside;
         }
         return inside;
     }
