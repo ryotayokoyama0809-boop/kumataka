@@ -1,4 +1,4 @@
-# 🦅 クマタカ（*Nisaetus nipalensis*）狩り場選好性に関する3次元森林構造解析
+﻿# 🦅 クマタカ（*Nisaetus nipalensis*）狩り場選好性に関する3次元森林構造解析
 
 > **概要**: 地上ハンドヘルドLiDAR（**mapry**）および UAV LiDAR（**DJI Terra: HiOmi / HiOmi1**）の3次元点群データを用い、絶滅危惧IB類クマタカの狩り場選好要因（**① 有効止まり木**・**② 連続林内空隙**・**③ 下層遮蔽率および地表面粗度 VRM**・**④ 広域樹種判別**・**⑤ 林内進入入口**）を解明するための全解析コード・比較結果・試行錯誤の記録をまとめた卒業論文リポジトリです。
 
@@ -107,7 +107,7 @@ flowchart TD
 
 | HiOmi (サイトA全域: 体積標準 4×4×2確定版) | HiOmi1 (サイトB全域: 体積強調 4×4×2確定版) |
 |---|---|
-| ![HiOmi 4x4x2確定 体積標準](results/11_drone_4x4x2_siteA_cut/HiOmi_SiteA_void_vol_standard_map.png) | ![HiOmi1 4x4x2確定 体積強調](results/09_drone_4x4x2_full/HiOmi1_SiteB_void_vol_impact_map.png) |
+| *(削除済み)* | ![HiOmi1 4x4x2確定 体積強調](results/09_drone_4x4x2_full/HiOmi1_SiteB_void_vol_impact_map.png) |
 
 | HiOmi (サイトA: _cnoise版 空隙率%) | HiOmi (サイトA: 通過可能エリアカバー率 細分化版) |
 |---|---|
