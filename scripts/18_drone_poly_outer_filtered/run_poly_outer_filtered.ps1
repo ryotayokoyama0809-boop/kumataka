@@ -91,11 +91,17 @@ function Resolve-KmlRing($kmlPattern, $cacheName) {
 function Process-PolyOuterFiltered($inCsv, $outCsv, $ring, $label, $repSb) {
     if (!(Test-Path $inCsv)) { Write-Host "[Skip] Missing $inCsv" -ForegroundColor Yellow; return }
     $rows = Import-Csv $inCsv
-    $vols = @($rows | ForEach-Object { [double]$_.Passable_Void_Vol_m3 } | Sort-Object)
-    $q1 = $vols[[int]($vols.Count * 0.25)]
-    $q3 = $vols[[int]($vols.Count * 0.75)]
-    $iqr = $q3 - $q1
-    $tukeyFence = $q3 + 1.5 * $iqr
+    $insideVols = @()
+    foreach ($r in $rows) {
+        if ([KmlOuterClip]::Inside([double]$r.Grid10m_Center_UTM_X, [double]$r.Grid10m_Center_UTM_Y, $ring)) {
+            $insideVols += [double]$r.Passable_Void_Vol_m3
+        }
+    }
+    $sortedIn = $insideVols | Sort-Object
+    $q1In = $sortedIn[[int]($sortedIn.Count * 0.25)]
+    $q3In = $sortedIn[[int]($sortedIn.Count * 0.75)]
+    $iqrIn = $q3In - $q1In
+    $tukeyIn = $q3In + 1.5 * $iqrIn
 
     $kept = @(); $removedOutside = 0
     $keptInfo = @()
@@ -104,8 +110,8 @@ function Process-PolyOuterFiltered($inCsv, $outCsv, $ring, $label, $repSb) {
         $uy = [double]$r.Grid10m_Center_UTM_Y
         $v  = [double]$r.Passable_Void_Vol_m3
         $isInside = [KmlOuterClip]::Inside($ux, $uy, $ring)
-        # ポリゴン内側は一切消さず、ポリゴン外側のみ Tukey外れ値基準 (Q3 + 1.5*IQR) 超を除外
-        if (-not $isInside -and $v -gt $tukeyFence) {
+        # ポリゴン内側は一切消さず、ポリゴン外側のみ「ポリゴン内Tukey基準 (Q3 + 1.5*IQR)」を超える異常値を除外
+        if (-not $isInside -and $v -gt $tukeyIn) {
             $removedOutside++
         } else {
             $kept += $r
@@ -114,8 +120,8 @@ function Process-PolyOuterFiltered($inCsv, $outCsv, $ring, $label, $repSb) {
     }
     $kept | Export-Csv -Path $outCsv -NoTypeInformation -Encoding UTF8
     $newMax = ($kept | ForEach-Object { [double]$_.Passable_Void_Vol_m3 } | Measure-Object -Maximum).Maximum
-    $msg = "[{0}] 元={1} -> 残={2} | Q1={3:F1}, Q3={4:F1}, IQR={5:F1}, Tukey基準={6:F1}m3 | ポリゴン外除外={7}個 | 残存最大={8:F1}m3" -f `
-        $label, $rows.Count, $kept.Count, $q1, $q3, $iqr, $tukeyFence, $removedOutside, $newMax
+    $msg = "[{0}] 元={1} -> 残={2} | ポリゴン内Tukey基準={3:F1}m3 (Q1={4:F1}, Q3={5:F1}) | ポリゴン外除外={6}個 | 残存最大={7:F1}m3" -f `
+        $label, $rows.Count, $kept.Count, $tukeyIn, $q1In, $q3In, $removedOutside, $newMax
     Write-Host $msg -ForegroundColor Green
     [void]$repSb.AppendLine($msg)
     $top5 = $keptInfo | Sort-Object Vol -Descending | Select-Object -First 5
