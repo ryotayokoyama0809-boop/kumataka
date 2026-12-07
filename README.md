@@ -99,15 +99,15 @@ flowchart TD
 
 | HiOmi (サイトA: 空隙率% 5×5×2参考) | HiOmi1 (サイトB: 空隙率% 5×5×2参考) |
 |---|---|
-| ![HiOmi 空隙率マップ 552](results/05_drone_3d_pockets/HiOmi_SiteA_void_map.png) | ![HiOmi1 空隙率マップ 552](results/05_drone_3d_pockets/HiOmi1_SiteB_void_map.png) |
+| *(削除済み)* | *(削除済み)* |
 
 | HiOmi (サイトA: 体積標準 5×5×2参考) | HiOmi1 (サイトB: 体積標準 5×5×2参考) |
 |---|---|
-| ![HiOmi 体積標準 552](results/05_drone_3d_pockets/HiOmi_SiteA_void_vol_standard_map.png) | ![HiOmi1 体積標準 552](results/05_drone_3d_pockets/HiOmi1_SiteB_void_vol_standard_map.png) |
+| *(削除済み)* | *(削除済み)* |
 
 | HiOmi (サイトA: 体積強調 5×5×2参考) | HiOmi1 (サイトB: 体積強調 5×5×2参考) |
 |---|---|
-| ![HiOmi 体積強調 552](results/05_drone_3d_pockets/HiOmi_SiteA_void_vol_impact_map.png) | ![HiOmi1 体積強調 552](results/05_drone_3d_pockets/HiOmi1_SiteB_void_vol_impact_map.png) |
+| *(削除済み)* | *(削除済み)* |
 
 | HiOmi (サイトA: 空隙率% 4×4×2確定版・未フィルタ) | HiOmi1 (サイトB: 空隙率% 4×4×2確定版・未フィルタ) |
 |---|---|
@@ -119,16 +119,16 @@ flowchart TD
 
 | HiOmi (サイトA: 外縁外れ値自動除去 体積標準) | HiOmi1 (サイトB: 外縁外れ値自動除去 体積標準) |
 |---|---|
-| ![HiOmi 外縁除去 体積標準](results/14_drone_edge_filtered/HiOmi_SiteA_void_vol_standard_map.png) | ![HiOmi1 外縁除去 体積標準](results/14_drone_edge_filtered/HiOmi1_SiteB_void_vol_standard_map.png) |
+| *(削除済み)* | *(削除済み)* |
 
 | HiOmi (サイトA: ポリゴン外Tukey外れ値除去 体積標準) | HiOmi1 (サイトB: ポリゴン外Tukey外れ値除去 体積標準) |
 |---|---|
-| ![HiOmi ポリゴン外除去 体積標準](results/18_drone_poly_outer_filtered/HiOmi_SiteA_void_vol_standard_map.png) | ![HiOmi1 ポリゴン外除去 体積標準](results/18_drone_poly_outer_filtered/HiOmi1_SiteB_void_vol_standard_map.png) |
+| *(削除済み)* | *(削除済み)* |
 
 #### サイトA 追加検証マップ（`cloud0_cut`・`_cnoise`・元データ外縁除去・KMLポリゴン）
 | HiOmi (サイトA: cloud0_cut 空隙率%) | HiOmi (サイトA: _cnoise版 空隙率%) |
 |---|---|
-| ![HiOmi cut 空隙率](results/11_drone_4x4x2_siteA_cut/HiOmi_SiteA_void_map.png) | ![HiOmi cnoise 空隙率](results/13_drone_siteA_cnoise/HiOmi_SiteA_void_map.png) |
+| *(削除済み)* | *(削除済み)* |
 
 | HiOmi (サイトA: 通過可能エリアカバー率 標準) | HiOmi (サイトA: 通過可能エリアカバー率 細分化版) |
 |---|---|
@@ -140,7 +140,7 @@ flowchart TD
 
 | HiOmi (サイトA: KMLポリゴン外縁クリップ 空隙率%) | HiOmi (サイトA: KMLポリゴン外縁クリップ 体積標準) |
 |---|---|
-| ![HiOmi KMLポリゴン 空隙率](results/17_drone_siteA_polygon/HiOmi_SiteA_void_map.png) | ![HiOmi KMLポリゴン 体積標準](results/17_drone_siteA_polygon/HiOmi_SiteA_void_vol_standard_map.png) |
+| *(削除済み)* | *(削除済み)* |
 
 3. **林内進入入口抽出（樹冠ギャップ入口 ＋ 斜面・林縁の横向き入口、エッジ10m除外）**:
    - `4×4×2 full` の連続空隙に直接接続する進入経路を抽出。さらに `v2` では `DCHM <= 2.0m` の開放空間基準を統合し、`HiOmi`（サイトA）でギャップのみ `134`・横向きのみ `222`・両方 `145` メッシュ、`HiOmi1`（サイトB）で `49`・`109`・`74` メッシュを検出。
@@ -182,10 +182,10 @@ UAV点群の **RGB色（正規化緑度 `ExG`・明度）＋ 樹冠形状（CHM�
 
 ## 🆕 自動追加された最新マップ一覧
 ### HiOmi_SiteA_CrossSection_and_3D ($rel)
-![HiOmi_SiteA_CrossSection_and_3D](results/05_drone_3d_pockets/HiOmi_SiteA_CrossSection_and_3D.png)
+*(削除済み)*
 
 ### HiOmi1_SiteB_CrossSection_and_3D ($rel)
-![HiOmi1_SiteB_CrossSection_and_3D](results/05_drone_3d_pockets/HiOmi1_SiteB_CrossSection_and_3D.png)
+*(削除済み)*
 
 ### Plot1_1-1_CrossSection_and_3D ($rel)
 ![Plot1_1-1_CrossSection_and_3D](results/05_drone_3d_pockets/Plot1_1-1_CrossSection_and_3D.png)
@@ -194,16 +194,16 @@ UAV点群の **RGB色（正規化緑度 `ExG`・明度）＋ 樹冠形状（CHM�
 ![Plot4_1-4_CrossSection_and_3D](results/05_drone_3d_pockets/Plot4_1-4_CrossSection_and_3D.png)
 
 ### HiOmi_SiteA_void_vol_standard_map ($rel)
-![HiOmi_SiteA_void_vol_standard_map](results/09_drone_4x4x2_full/HiOmi_SiteA_void_vol_standard_map.png)
+*(削除済み)*
 
 ### HiOmi1_SiteB_void_vol_standard_map ($rel)
-![HiOmi1_SiteB_void_vol_standard_map](results/09_drone_4x4x2_full/HiOmi1_SiteB_void_vol_standard_map.png)
+*(削除済み)*
 
 ### HiOmi_SiteA_void_vol_impact_map ($rel)
-![HiOmi_SiteA_void_vol_impact_map](results/11_drone_4x4x2_siteA_cut/HiOmi_SiteA_void_vol_impact_map.png)
+*(削除済み)*
 
 ### HiOmi_SiteA_void_vol_standard_map ($rel)
-![HiOmi_SiteA_void_vol_standard_map](results/11_drone_4x4x2_siteA_cut/HiOmi_SiteA_void_vol_standard_map.png)
+*(削除済み)*
 
 ### HiOmi_SiteA_gap_entrance_map ($rel)
 ![HiOmi_SiteA_gap_entrance_map](results/12_drone_entrances/HiOmi_SiteA_gap_entrance_map.png)
@@ -218,38 +218,38 @@ UAV点群の **RGB色（正規化緑度 `ExG`・明度）＋ 樹冠形状（CHM�
 ![HiOmi1_SiteB_lateral_entrance_map](results/12_drone_entrances/HiOmi1_SiteB_lateral_entrance_map.png)
 
 ### HiOmi_SiteA_void_vol_impact_map ($rel)
-![HiOmi_SiteA_void_vol_impact_map](results/13_drone_siteA_cnoise/HiOmi_SiteA_void_vol_impact_map.png)
+*(削除済み)*
 
 ### HiOmi_SiteA_void_vol_standard_map ($rel)
-![HiOmi_SiteA_void_vol_standard_map](results/13_drone_siteA_cnoise/HiOmi_SiteA_void_vol_standard_map.png)
+*(削除済み)*
 
 ### HiOmi_SiteA_void_map ($rel)
-![HiOmi_SiteA_void_map](results/14_drone_edge_filtered/HiOmi_SiteA_void_map.png)
+*(削除済み)*
 
 ### HiOmi_SiteA_void_vol_impact_map ($rel)
-![HiOmi_SiteA_void_vol_impact_map](results/14_drone_edge_filtered/HiOmi_SiteA_void_vol_impact_map.png)
+*(削除済み)*
 
 ### HiOmi1_SiteB_void_map ($rel)
-![HiOmi1_SiteB_void_map](results/14_drone_edge_filtered/HiOmi1_SiteB_void_map.png)
+*(削除済み)*
 
 ### HiOmi1_SiteB_void_vol_impact_map ($rel)
-![HiOmi1_SiteB_void_vol_impact_map](results/14_drone_edge_filtered/HiOmi1_SiteB_void_vol_impact_map.png)
+*(削除済み)*
 
 ### HiOmi_SiteA_void_vol_impact_map ($rel)
-![HiOmi_SiteA_void_vol_impact_map](results/15_drone_siteA_raw_filtered/HiOmi_SiteA_void_vol_impact_map.png)
+*(削除済み)*
 
 ### HiOmi_SiteA_void_vol_impact_map ($rel)
-![HiOmi_SiteA_void_vol_impact_map](results/17_drone_siteA_polygon/HiOmi_SiteA_void_vol_impact_map.png)
+*(削除済み)*
 
 ### HiOmi_SiteA_void_map ($rel)
-![HiOmi_SiteA_void_map](results/18_drone_poly_outer_filtered/HiOmi_SiteA_void_map.png)
+*(削除済み)*
 
 ### HiOmi_SiteA_void_vol_impact_map ($rel)
-![HiOmi_SiteA_void_vol_impact_map](results/18_drone_poly_outer_filtered/HiOmi_SiteA_void_vol_impact_map.png)
+*(削除済み)*
 
 ### HiOmi1_SiteB_void_map ($rel)
-![HiOmi1_SiteB_void_map](results/18_drone_poly_outer_filtered/HiOmi1_SiteB_void_map.png)
+*(削除済み)*
 
 ### HiOmi1_SiteB_void_vol_impact_map ($rel)
-![HiOmi1_SiteB_void_vol_impact_map](results/18_drone_poly_outer_filtered/HiOmi1_SiteB_void_vol_impact_map.png)
+*(削除済み)*
 
