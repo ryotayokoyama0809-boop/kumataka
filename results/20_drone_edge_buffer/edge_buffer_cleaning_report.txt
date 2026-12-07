@@ -1,0 +1,17 @@
+﻿================================================================================
+  EDGE-BUFFER CLEANED DATASET REPORT (Excluded Edge_Dist <= 51.0 m)
+================================================================================
+Limit Point: Rank 28 (SiteA_HiOmi, Void=1988.88 m3, Edge_Dist=51.0 m)
+
+[Site A: HiOmi] Passable_Void_Vol_m3
+  Raw     (n=4439): Mean= 633.52 (SD=501.46) | Med= 597.50 | Q1~Q3= 151.4~1012.6 | P90= 1315.1 | P95= 1470.0 | Max= 2931.4
+  Cleaned (n=3067, -1372 edge cells): Mean= 637.95 (SD=483.21) | Med= 618.38 | Q1~Q3= 180.9~1018.8 | P90= 1298.5 | P95= 1436.2 | Max= 2101.3
+  Cleaned Passable_Void_Pct : Mean=42.94% (SD=25.94%) | Med=49.29%
+  Cleaned Mean_CanopyH_m    : Mean=21.61 m (SD= 6.51 m) | Med=22.71 m
+
+[Site B: HiOmi1] Passable_Void_Vol_m3
+  Raw     (n=2172): Mean= 602.82 (SD=536.36) | Med= 519.69 | Q1~Q3=  73.6~1018.3 | P90= 1381.1 | P95= 1580.7 | Max= 2232.8
+  Cleaned (n=1281, -891 edge cells): Mean= 532.78 (SD=498.87) | Med= 439.38 | Q1~Q3=  41.9~ 923.1 | P90= 1271.3 | P95= 1416.3 | Max= 2006.6
+  Cleaned Passable_Void_Pct : Mean=36.23% (SD=27.55%) | Med=39.81%
+  Cleaned Mean_CanopyH_m    : Mean=21.13 m (SD= 6.06 m) | Med=22.26 m
+

@@ -1,0 +1,43 @@
+﻿================================================================================
+  FINAL P99 CLEANED DATASET REPORT (55 Pattern A Excluded, 11 Pattern B Kept)
+================================================================================
+
+[Site A: HiOmi] Passable_Void_Vol_m3
+  Raw     (n=4439): Mean= 633.52 (SD=501.46) | Med= 597.50 | Q1~Q3= 151.4~1012.6 | P90= 1315.1 | P95= 1470.0 | Max= 2931.4
+  Cleaned (n=4409): Mean= 623.33 (SD=487.15) | Med= 590.38 | Q1~Q3= 148.5~1003.1 | P90= 1300.1 | P95= 1448.2 | Max= 2101.3
+  Cleaned Passable_Void_Pct : Mean=44.35% (SD=25.76%) | Med=50.36%
+  Cleaned Mean_CanopyH_m    : Mean=19.53 m (SD= 7.61 m) | Med=21.04 m
+
+[Site B: HiOmi1] Passable_Void_Vol_m3
+  Raw     (n=2172): Mean= 602.82 (SD=536.36) | Med= 519.69 | Q1~Q3=  73.6~1018.3 | P90= 1381.1 | P95= 1580.7 | Max= 2232.8
+  Cleaned (n=2161): Mean= 595.69 (SD=528.26) | Med= 515.00 | Q1~Q3=  72.6~1006.0 | P90= 1369.1 | P95= 1547.8 | Max= 2006.6
+  Cleaned Passable_Void_Pct : Mean=39.99% (SD=27.72%) | Med=45.06%
+  Cleaned Mean_CanopyH_m    : Mean=19.88 m (SD= 6.81 m) | Med=21.43 m
+
+[Retained Pattern B Cells (11 Cells Passing All 6 Objective Criteria)]
+  Rank 17 | SiteA_HiOmi  | 2101.25 m3 ( 81.3%) | Edge= 63.2m | Mean_H=34.37m | X=626123.87, Y=3889311.31
+  Rank 18 | SiteA_HiOmi  |  2061.5 m3 (81.62%) | Edge= 58.3m | Mean_H=   33m | X=626113.87, Y=3889321.31
+  Rank 20 | SiteA_HiOmi  | 2052.13 m3 (74.23%) | Edge= 42.4m | Mean_H=34.53m | X=626093.87, Y=3889321.31
+  Rank 26 | SiteB_HiOmi1 | 2006.63 m3 ( 83.6%) | Edge=108.2m | Mean_H=32.66m | X=621151.92, Y=3898441.59
+  Rank 27 | SiteB_HiOmi1 | 2004.88 m3 (82.02%) | Edge=  103m | Mean_H=33.87m | X=621151.92, Y=3898451.59
+  Rank 29 | SiteA_HiOmi  | 1979.75 m3 (76.05%) | Edge= 56.6m | Mean_H=33.95m | X=626103.87, Y=3889331.31
+  Rank 34 | SiteA_HiOmi  |  1954.5 m3 (83.57%) | Edge= 60.8m | Mean_H=28.05m | X=626093.87, Y=3889361.31
+  Rank 36 | SiteA_HiOmi  | 1943.13 m3 (74.69%) | Edge= 72.1m | Mean_H=35.99m | X=626133.87, Y=3889311.31
+  Rank 43 | SiteA_HiOmi  |  1913.5 m3 (71.16%) | Edge=   64m | Mean_H=38.81m | X=626133.87, Y=3889301.31
+  Rank 44 | SiteB_HiOmi1 | 1903.13 m3 (82.54%) | Edge=162.8m | Mean_H=32.41m | X=621151.92, Y=3898321.59
+  Rank 45 | SiteB_HiOmi1 |    1895 m3 (87.15%) | Edge=   51m | Mean_H=27.75m | X=621251.92, Y=3898171.59
+  Rank 47 | SiteB_HiOmi1 | 1892.25 m3 (78.51%) | Edge=   40m | Mean_H=28.71m | X=621261.92, Y=3898161.59
+  Rank 48 | SiteA_HiOmi  | 1884.25 m3 ( 77.1%) | Edge=   50m | Mean_H=30.38m | X=626103.87, Y=3889321.31
+  Rank 49 | SiteA_HiOmi  | 1882.38 m3 (69.99%) | Edge= 89.4m | Mean_H=36.02m | X=626123.87, Y=3889361.31
+  Rank 50 | SiteB_HiOmi1 | 1879.75 m3 (83.84%) | Edge= 36.1m | Mean_H=   27m | X=621431.92, Y=3898351.59
+  Rank 51 | SiteB_HiOmi1 | 1878.38 m3 (82.61%) | Edge= 41.2m | Mean_H=30.31m | X=621031.92, Y=3898381.59
+  Rank 52 | SiteB_HiOmi1 | 1877.13 m3 (85.77%) | Edge= 98.5m | Mean_H=29.49m | X=621151.92, Y=3898461.59
+  Rank 56 | SiteB_HiOmi1 | 1867.88 m3 (82.88%) | Edge=   50m | Mean_H=27.33m | X=621411.92, Y=3898351.59
+  Rank 57 | SiteA_HiOmi  |    1867 m3 ( 79.8%) | Edge=141.4m | Mean_H=32.27m | X=626313.87, Y=3889771.31
+  Rank 58 | SiteB_HiOmi1 | 1863.25 m3 ( 79.3%) | Edge= 28.3m | Mean_H=28.83m | X=621431.92, Y=3898341.59
+  Rank 59 | SiteB_HiOmi1 | 1858.75 m3 (81.96%) | Edge=   51m | Mean_H= 27.2m | X=621221.92, Y=3898611.59
+  Rank 60 | SiteA_HiOmi  | 1854.75 m3 (77.67%) | Edge=   60m | Mean_H=28.78m | X=626093.87, Y=3889381.31
+  Rank 62 | SiteA_HiOmi  |    1846 m3 (75.24%) | Edge=127.3m | Mean_H=32.31m | X=626323.87, Y=3889781.31
+  Rank 65 | SiteA_HiOmi  | 1822.75 m3 (70.71%) | Edge= 84.9m | Mean_H=35.06m | X=626123.87, Y=3889351.31
+  Rank 66 | SiteA_HiOmi  | 1810.25 m3 (75.89%) | Edge=282.8m | Mean_H=35.62m | X=626233.87, Y=3889651.31
+

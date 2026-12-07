@@ -6,9 +6,9 @@ $ErrorActionPreference = "Stop"
 $repoDir    = $PSScriptRoot
 $readmePath = Join-Path $repoDir "README.md"
 
-$srcWorkspace = "D:\滋賀調査\antigravity"
+$srcWorkspace = Split-Path $repoDir -Parent
 if (-not (Test-Path (Join-Path $srcWorkspace "drone_void_4x4x2_final_p99_cleaned"))) {
-    $srcWorkspace = "D:\shigatyousa\antigravity"
+    $srcWorkspace = "D:\滋賀調査\antigravity"
 }
 
 Add-Type -AssemblyName System.Drawing

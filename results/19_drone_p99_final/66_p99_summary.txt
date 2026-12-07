@@ -1,0 +1,81 @@
+﻿======================================================================
+  Top 1% (P99: 66 Cells) Objective Checklist Summary
+======================================================================
+Verified: 66 / 66 cells (Site A Top 44 + Site B Top 22)
+
+[Pattern A: Excluded by Objective Checklist] Total = 41
+  - A1 (Non-forest: Building/Road):      2
+  - A2 (Non-forest/Edge: Clearcut/Edge): 38
+  - A3 (Cliff/DEM/PointEdge/Sparse):     
+  - Max Edge_Dist among Pattern A:       51.0 m
+
+[Pattern B: Passed All 6 Criteria (Retained)] Total = 25
+
+--- Detail Table ---
+Rank  1 | SiteA_HiOmi  | 2931.38 m3 | Edge  14.1m | Yes=3/6 (Yes/No/Yes/Yes/No/No) | Pattern_A | A2: 伐採地・草地・林縁エッジ（境界 → 除外）
+Rank  2 | SiteA_HiOmi  |  2811.5 m3 | Edge    10m | Yes=1/6 (Yes/No/No/No/No/No) | Pattern_A | A2: 伐採地・草地・林縁エッジ（境界 → 除外）
+Rank  3 | SiteA_HiOmi  | 2485.75 m3 | Edge  14.1m | Yes=3/6 (Yes/No/Yes/Yes/No/No) | Pattern_A | A2: 伐採地・草地・林縁エッジ（境界 → 除外）
+Rank  4 | SiteA_HiOmi  | 2476.88 m3 | Edge  28.3m | Yes=3/6 (Yes/Yes/Yes/No/No/No) | Pattern_A | A2: 伐採地・草地・林縁エッジ（境界 → 除外）
+Rank  5 | SiteA_HiOmi  |    2346 m3 | Edge    20m | Yes=1/6 (Yes/No/No/No/No/No) | Pattern_A | A2: 伐採地・草地・林縁エッジ（境界 → 除外）
+Rank  6 | SiteA_HiOmi  |  2318.5 m3 | Edge    20m | Yes=1/6 (Yes/No/No/No/No/No) | Pattern_A | A2: 伐採地・草地・林縁エッジ（境界 → 除外）
+Rank  7 | SiteA_HiOmi  | 2309.88 m3 | Edge  36.1m | Yes=4/6 (Yes/Yes/Yes/Yes/No/No) | Pattern_A | A2: 伐採地・草地・林縁エッジ（境界 → 除外）
+Rank  8 | SiteA_HiOmi  | 2268.38 m3 | Edge  22.4m | Yes=0/6 (No/No/No/No/No/No) | Pattern_A | A1: 建物・道路・人工構造物（非森林 → 除外）
+Rank  9 | SiteA_HiOmi  | 2267.38 m3 | Edge    10m | Yes=2/6 (Yes/Yes/No/No/No/No) | Pattern_A | A2: 伐採地・草地・林縁エッジ（境界 → 除外）
+Rank 10 | SiteB_HiOmi1 | 2232.75 m3 | Edge  14.1m | Yes=1/6 (Yes/No/No/No/No/No) | Pattern_A | A2: 伐採地・草地・林縁エッジ（境界 → 除外）
+Rank 11 | SiteA_HiOmi  | 2232.63 m3 | Edge  28.3m | Yes=4/6 (Yes/Yes/Yes/Yes/No/No) | Pattern_A | A2: 伐採地・草地・林縁エッジ（境界 → 除外）
+Rank 12 | SiteA_HiOmi  | 2179.25 m3 | Edge    10m | Yes=1/6 (Yes/No/No/No/No/No) | Pattern_A | A2: 伐採地・草地・林縁エッジ（境界 → 除外）
+Rank 13 | SiteA_HiOmi  | 2175.88 m3 | Edge    30m | Yes=3/6 (Yes/Yes/Yes/No/No/No) | Pattern_A | A2: 伐採地・草地・林縁エッジ（境界 → 除外）
+Rank 14 | SiteB_HiOmi1 | 2122.25 m3 | Edge  41.2m | Yes=4/6 (Yes/Yes/Yes/No/No/Yes) | Pattern_A | A2: 伐採地・草地・林縁エッジ（境界 → 除外）
+Rank 15 | SiteA_HiOmi  | 2111.38 m3 | Edge    40m | Yes=1/6 (Yes/No/No/No/No/No) | Pattern_A | A2: 伐採地・草地・林縁エッジ（境界 → 除外）
+Rank 16 | SiteA_HiOmi  | 2106.38 m3 | Edge    50m | Yes=1/6 (Yes/No/No/No/No/No) | Pattern_A | A2: 伐採地・草地・林縁エッジ（境界 → 除外）
+Rank 17 | SiteA_HiOmi  | 2101.25 m3 | Edge  63.2m | Yes=6/6 (Yes/Yes/Yes/Yes/Yes/Yes) | Pattern_B | B: 全6項目クリア・健全な広い林内空間（残す）
+Rank 18 | SiteA_HiOmi  |  2061.5 m3 | Edge  58.3m | Yes=6/6 (Yes/Yes/Yes/Yes/Yes/Yes) | Pattern_B | B: 全6項目クリア・健全な広い林内空間（残す）
+Rank 19 | SiteA_HiOmi  | 2055.38 m3 | Edge  36.1m | Yes=1/6 (Yes/No/No/No/No/No) | Pattern_A | A2: 伐採地・草地・林縁エッジ（境界 → 除外）
+Rank 20 | SiteA_HiOmi  | 2052.13 m3 | Edge  42.4m | Yes=6/6 (Yes/Yes/Yes/Yes/Yes/Yes) | Pattern_B | B: 全6項目クリア・健全な広い林内空間（残す）
+Rank 21 | SiteB_HiOmi1 | 2048.13 m3 | Edge  28.3m | Yes=3/6 (Yes/Yes/Yes/No/No/No) | Pattern_A | A2: 伐採地・草地・林縁エッジ（境界 → 除外）
+Rank 22 | SiteA_HiOmi  |  2044.5 m3 | Edge    10m | Yes=1/6 (Yes/No/No/No/No/No) | Pattern_A | A2: 伐採地・草地・林縁エッジ（境界 → 除外）
+Rank 23 | SiteA_HiOmi  | 2022.25 m3 | Edge  14.1m | Yes=1/6 (Yes/No/No/No/No/No) | Pattern_A | A2: 伐採地・草地・林縁エッジ（境界 → 除外）
+Rank 24 | SiteB_HiOmi1 | 2010.25 m3 | Edge    50m | Yes=2/6 (Yes/Yes/No/No/No/No) | Pattern_A | A2: 伐採地・草地・林縁エッジ（境界 → 除外）
+Rank 25 | SiteB_HiOmi1 | 2009.75 m3 | Edge  22.4m | Yes=2/6 (Yes/Yes/No/No/No/No) | Pattern_A | A2: 伐採地・草地・林縁エッジ（境界 → 除外）
+Rank 26 | SiteB_HiOmi1 | 2006.63 m3 | Edge 108.2m | Yes=6/6 (Yes/Yes/Yes/Yes/Yes/Yes) | Pattern_B | B: 全6項目クリア・健全な広い林内空間（残す）
+Rank 27 | SiteB_HiOmi1 | 2004.88 m3 | Edge   103m | Yes=6/6 (Yes/Yes/Yes/Yes/Yes/Yes) | Pattern_B | B: 全6項目クリア・健全な広い林内空間（残す）
+Rank 28 | SiteA_HiOmi  | 1988.88 m3 | Edge    51m | Yes=2/6 (Yes/Yes/No/No/No/No) | Pattern_A | A2: 伐採地・草地・林縁エッジ（境界 → 除外）
+Rank 29 | SiteA_HiOmi  | 1979.75 m3 | Edge  56.6m | Yes=6/6 (Yes/Yes/Yes/Yes/Yes/Yes) | Pattern_B | B: 全6項目クリア・健全な広い林内空間（残す）
+Rank 30 | SiteB_HiOmi1 |  1976.5 m3 | Edge  31.6m | Yes=1/6 (No/Yes/No/No/No/No) | Pattern_A | A1: 建物・道路・人工構造物（非森林 → 除外）
+Rank 31 | SiteB_HiOmi1 | 1962.25 m3 | Edge  22.4m | Yes=3/6 (Yes/Yes/Yes/No/No/No) | Pattern_A | A2: 伐採地・草地・林縁エッジ（境界 → 除外）
+Rank 32 | SiteA_HiOmi  | 1960.38 m3 | Edge  22.4m | Yes=1/6 (Yes/No/No/No/No/No) | Pattern_A | A2: 伐採地・草地・林縁エッジ（境界 → 除外）
+Rank 33 | SiteA_HiOmi  | 1959.25 m3 | Edge    40m | Yes=2/6 (Yes/Yes/No/No/No/No) | Pattern_A | A2: 伐採地・草地・林縁エッジ（境界 → 除外）
+Rank 34 | SiteA_HiOmi  |  1954.5 m3 | Edge  60.8m | Yes=6/6 (Yes/Yes/Yes/Yes/Yes/Yes) | Pattern_B | B: 全6項目クリア・健全な広い林内空間（残す）
+Rank 35 | SiteB_HiOmi1 | 1947.88 m3 | Edge    20m | Yes=1/6 (Yes/No/No/No/No/No) | Pattern_A | A2: 伐採地・草地・林縁エッジ（境界 → 除外）
+Rank 36 | SiteA_HiOmi  | 1943.13 m3 | Edge  72.1m | Yes=6/6 (Yes/Yes/Yes/Yes/Yes/Yes) | Pattern_B | B: 全6項目クリア・健全な広い林内空間（残す）
+Rank 37 | SiteA_HiOmi  |    1937 m3 | Edge    20m | Yes=2/6 (Yes/Yes/No/No/No/No) | Pattern_A | A2: 伐採地・草地・林縁エッジ（境界 → 除外）
+Rank 38 | SiteB_HiOmi1 | 1932.25 m3 | Edge    20m | Yes=4/6 (Yes/Yes/No/No/Yes/Yes) | Pattern_A | A3: 急崖・地形・点群端・下層欠損（ノイズ → 除外）
+Rank 39 | SiteA_HiOmi  |  1926.5 m3 | Edge    10m | Yes=1/6 (Yes/No/No/No/No/No) | Pattern_A | A2: 伐採地・草地・林縁エッジ（境界 → 除外）
+Rank 40 | SiteA_HiOmi  |  1926.5 m3 | Edge  22.4m | Yes=2/6 (Yes/Yes/No/No/No/No) | Pattern_A | A2: 伐採地・草地・林縁エッジ（境界 → 除外）
+Rank 41 | SiteB_HiOmi1 | 1923.63 m3 | Edge    20m | Yes=1/6 (Yes/No/No/No/No/No) | Pattern_A | A2: 伐採地・草地・林縁エッジ（境界 → 除外）
+Rank 42 | SiteA_HiOmi  | 1923.25 m3 | Edge    40m | Yes=2/6 (Yes/Yes/No/No/No/No) | Pattern_A | A2: 伐採地・草地・林縁エッジ（境界 → 除外）
+Rank 43 | SiteA_HiOmi  |  1913.5 m3 | Edge    64m | Yes=6/6 (Yes/Yes/Yes/Yes/Yes/Yes) | Pattern_B | B: 全6項目クリア・健全な広い林内空間（残す）
+Rank 44 | SiteB_HiOmi1 | 1903.13 m3 | Edge 162.8m | Yes=6/6 (Yes/Yes/Yes/Yes/Yes/Yes) | Pattern_B | B: 全6項目クリア・健全な広い林内空間（残す）
+Rank 45 | SiteB_HiOmi1 |    1895 m3 | Edge    51m | Yes=6/6 (Yes/Yes/Yes/Yes/Yes/Yes) | Pattern_B | B: 全6項目クリア・健全な広い林内空間（残す）
+Rank 46 | SiteA_HiOmi  | 1892.75 m3 | Edge    50m | Yes=2/6 (Yes/Yes/No/No/No/No) | Pattern_A | A2: 伐採地・草地・林縁エッジ（境界 → 除外）
+Rank 47 | SiteB_HiOmi1 | 1892.25 m3 | Edge    40m | Yes=6/6 (Yes/Yes/Yes/Yes/Yes/Yes) | Pattern_B | B: 全6項目クリア・健全な広い林内空間（残す）
+Rank 48 | SiteA_HiOmi  | 1884.25 m3 | Edge    50m | Yes=6/6 (Yes/Yes/Yes/Yes/Yes/Yes) | Pattern_B | B: 全6項目クリア・健全な広い林内空間（残す）
+Rank 49 | SiteA_HiOmi  | 1882.38 m3 | Edge  89.4m | Yes=6/6 (Yes/Yes/Yes/Yes/Yes/Yes) | Pattern_B | B: 全6項目クリア・健全な広い林内空間（残す）
+Rank 50 | SiteB_HiOmi1 | 1879.75 m3 | Edge  36.1m | Yes=6/6 (Yes/Yes/Yes/Yes/Yes/Yes) | Pattern_B | B: 全6項目クリア・健全な広い林内空間（残す）
+Rank 51 | SiteB_HiOmi1 | 1878.38 m3 | Edge  41.2m | Yes=6/6 (Yes/Yes/Yes/Yes/Yes/Yes) | Pattern_B | B: 全6項目クリア・健全な広い林内空間（残す）
+Rank 52 | SiteB_HiOmi1 | 1877.13 m3 | Edge  98.5m | Yes=6/6 (Yes/Yes/Yes/Yes/Yes/Yes) | Pattern_B | B: 全6項目クリア・健全な広い林内空間（残す）
+Rank 53 | SiteB_HiOmi1 | 1872.88 m3 | Edge    20m | Yes=1/6 (Yes/No/No/No/No/No) | Pattern_A | A2: 伐採地・草地・林縁エッジ（境界 → 除外）
+Rank 54 | SiteA_HiOmi  | 1869.38 m3 | Edge  36.1m | Yes=2/6 (Yes/Yes/No/No/No/No) | Pattern_A | A2: 伐採地・草地・林縁エッジ（境界 → 除外）
+Rank 55 | SiteA_HiOmi  |    1869 m3 | Edge    20m | Yes=2/6 (Yes/Yes/No/No/No/No) | Pattern_A | A2: 伐採地・草地・林縁エッジ（境界 → 除外）
+Rank 56 | SiteB_HiOmi1 | 1867.88 m3 | Edge    50m | Yes=6/6 (Yes/Yes/Yes/Yes/Yes/Yes) | Pattern_B | B: 全6項目クリア・健全な広い林内空間（残す）
+Rank 57 | SiteA_HiOmi  |    1867 m3 | Edge 141.4m | Yes=6/6 (Yes/Yes/Yes/Yes/Yes/Yes) | Pattern_B | B: 全6項目クリア・健全な広い林内空間（残す）
+Rank 58 | SiteB_HiOmi1 | 1863.25 m3 | Edge  28.3m | Yes=6/6 (Yes/Yes/Yes/Yes/Yes/Yes) | Pattern_B | B: 全6項目クリア・健全な広い林内空間（残す）
+Rank 59 | SiteB_HiOmi1 | 1858.75 m3 | Edge    51m | Yes=6/6 (Yes/Yes/Yes/Yes/Yes/Yes) | Pattern_B | B: 全6項目クリア・健全な広い林内空間（残す）
+Rank 60 | SiteA_HiOmi  | 1854.75 m3 | Edge    60m | Yes=6/6 (Yes/Yes/Yes/Yes/Yes/Yes) | Pattern_B | B: 全6項目クリア・健全な広い林内空間（残す）
+Rank 61 | SiteA_HiOmi  |  1853.5 m3 | Edge  36.1m | Yes=4/6 (Yes/Yes/No/No/Yes/Yes) | Pattern_A | A2: 伐採地・草地・林縁エッジ（境界 → 除外）
+Rank 62 | SiteA_HiOmi  |    1846 m3 | Edge 127.3m | Yes=6/6 (Yes/Yes/Yes/Yes/Yes/Yes) | Pattern_B | B: 全6項目クリア・健全な広い林内空間（残す）
+Rank 63 | SiteA_HiOmi  | 1835.63 m3 | Edge    20m | Yes=1/6 (Yes/No/No/No/No/No) | Pattern_A | A2: 伐採地・草地・林縁エッジ（境界 → 除外）
+Rank 64 | SiteA_HiOmi  | 1829.38 m3 | Edge    20m | Yes=1/6 (Yes/No/No/No/No/No) | Pattern_A | A2: 伐採地・草地・林縁エッジ（境界 → 除外）
+Rank 65 | SiteA_HiOmi  | 1822.75 m3 | Edge  84.9m | Yes=6/6 (Yes/Yes/Yes/Yes/Yes/Yes) | Pattern_B | B: 全6項目クリア・健全な広い林内空間（残す）
+Rank 66 | SiteA_HiOmi  | 1810.25 m3 | Edge 282.8m | Yes=6/6 (Yes/Yes/Yes/Yes/Yes/Yes) | Pattern_B | B: 全6項目クリア・健全な広い林内空間（残す）
+

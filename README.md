@@ -12,21 +12,21 @@
 | **`scripts/02_mapry_validation/`** | 地上LiDAR（`mapry`）単木計測 vs 現地調査24本の精度検証スクリプト |
 | **`scripts/03_understory_and_vrm/`** | 下層遮蔽率（`0.2〜1.3m`）および 高精細CSF-DTMを用いた地表面粗度（`VRM 3×3`）解析コード |
 | **`scripts/04_drone_vs_mapry/`** | ドローン vs `mapry` の同一プロット連続空隙比較・相関散布図スクリプト |
-| **`scripts/05_drone_3d_pockets/`** | 旧・広域ドローン `5×5×2` 試行版（比較参考用） |
 | **`scripts/08_mapry_4x4x2_full/`** | **【確定版】`mapry` 3D連続空隙（`4×4×2 full`: `0.2m〜樹冠`・`<=2.0m`地表接続）** |
 | **`scripts/09_drone_4x4x2_full/`** | **【確定版】広域ドローン 3D連続空隙（`4×4×2 full`）** |
 | **`scripts/10_drone_tree_species/`** | **【確定版】広域ドローン 10mメッシュ樹種判別（針葉樹 vs 広葉樹）＋ GeoJSON出力** |
-| **`scripts/11_drone_4x4x2_siteA_cut/`** | サイトA `cloud0_cut.las` 差し替え ＋ エッジ10m除外版マップ |
 | **`scripts/12_drone_entrances/`** | **林内進入入口抽出（樹冠ギャップ入口 ＋ 斜面横向き入口、エッジ10m除外）** |
-| **`results/`** | 上記 `01`〜`12` の全サマリーCSV・出力マップ画像（PNG） |
+| **`scripts/19_drone_p99_final/`** | **【確定版】P99上位1%（66セル）客観チェックリスト検証 & 最終クリーニング** |
+| **`results/`** | 上記各解析のサマリーCSV・出力マップ画像（PNG） |
 | **`docs/`** | [全会話の完全記録](docs/01_CONVERSATION_FLOW_AND_SUMMARY.md) / [確定仕様・参考文献](docs/02_FINAL_DECISIONS_AND_METHODS.md) / [全コード一覧](docs/03_ALL_SOURCE_CODES.md) |
 | **`kumataka_thesis_summary.html`** | Chromeで開けるローカル用ビジュアルまとめページ（`open_in_chrome.bat` で起動） |
 
 > [!IMPORTANT]
 > **論文執筆時の統一基準（2026年12月確定）**
 > * **3D連続空隙**: `0.5m` ボクセル / **`4×4×2` (`2.0m × 2.0m × 1.0m`)** / 6近傍 / `0.2m〜CHM` / 地表到達 `<=2.0m` / `mapry` 10点未満ノイズ無視
+> * **異常値除外（確定版）**: P99上位1%（66セル）に対し5項目の客観チェックリスト（点群連続・森林被覆・DEM妥当・林内構造・林分連続）を適用し、不適格セルを除外
 > * **止まり木**: **`v12`**（`5〜20m` + 倒木・傾き45°以下・水平長 `>=1.5m`・`>=4`ボクセル）
-> * **広域エッジ対策**: フライト境界の低密度ノイズ・エッジ効果を防ぐため、外周 **10m（20ボクセル）** を除外
+> * **進入入口エッジ対策**: フライト境界の低密度ノイズ・エッジ効果を防ぐため、外周 **10m（20ボクセル）** を除外
 
 ---
 
@@ -37,7 +37,7 @@ flowchart TD
     A["1. 中間発表完了 (51枚英訳) & UAVデータ取得"] --> B["2. 止まり木抽出の高度化 (v9→v13→v12確定)"]
     A --> C["3. mapry単木計測の精度検証 (現地調査24本)"]
     A --> D["4. 急斜面の下層遮蔽 & 地表粗度 (VRM)"]
-    A --> E["5. 連続林内空隙 (mapry vs UAV比較 & 広域3D解析)"]
+    A --> E["5. 連続林内空隙 (mapry vs UAV比較 & 広域3D解析 + P99客観検証)"]
     E --> F["6. UAV広域樹種判別 (針葉樹 vs 広葉樹)"]
     E --> H["7. 林内進入入口抽出 (ギャップ + 斜面横向き)"]
     B & D & E & F & H --> G["8. 統合解析 (サイトB獲物データ×空間構造 / サイトA検証)"]
@@ -91,56 +91,31 @@ flowchart TD
    - **判明した特性**: 稜線・開けた林分（`1-3`, `1-4`）では一致度が高い一方、針葉樹林や中層混雑林（`1-1`, `2-3`）では上空からのレーザー遮蔽（オクルージョン）によりドローンが空隙を過大評価する傾向を確認。
 
 ![ドローン vs mapry 相関散布図](results/04_drone_vs_mapry/drone_vs_mapry_scatter.png)
+*図：同一プロットにおける UAV LiDAR と地上 LiDAR（mapry）の通過可能空隙の相関*
 
-2. **広域ドローン全域（`HiOmi` 10.3億点 / `HiOmi1` 5.8億点）3D空間ポケット解析 & ウィンドウサイズ試行錯誤（`5×5×2` → `4×4×2`）**:
-   - **Configuration Space 方式（3D収縮 → 6近傍ラベリング → 膨張復元）** を実装。
-   - **試行錯誤と棄却理由（`5×5×2` の限界）**: 当初、ドローン広域データのみで感度分析を行った際、`4×4×2`（`2.0×2.0×1.0m`）ではサイトAの最大ポケットが267万m³に繋がりすぎるように見えたため、一時 **`5×5×2`（`2.5×2.5×1.0m`）** を仮採用した。しかし、真の林内構造を捉えている地上LiDAR（`mapry`）に `5×5×2` を適用したところ、**実際にクマタカの狩り記録があるプロット（`1-1`, `1-3`, `2-1`）まで `0.0 m³` と判定されてしまい、生態学的事実と矛盾する（厳しすぎる）ことが判明**した。
-   - **最終決定（`4×4×2` 統一基準の採用）**: クマタカの翼開長（約1.4〜1.6m）＋飛行余裕として妥当であり、かつ **`mapry` 上で狩り記録地点の空間構造を破綻なく定量化できた `4×4×2`（`0.2m〜樹冠`、`<=2.0m` 接続、10点未満微小ノイズ許容）** を両センサー共通の統一基準として採用した（ドローン側で広く連結する傾向は、上空照射による中下層遮蔽というセンサー特性として考察する）。
+2. **広域ドローン全域（`HiOmi` 10.3億点 / `HiOmi1` 5.8億点）3D空間ポケット解析 & P99客観検証**:
+   - **Configuration Space 方式（3D収縮 → 6近傍ラベリング → 膨張復元）** を実装し、両センサー共通の統一基準として **`4×4×2`（`2.0×2.0×1.0m`、`0.2m〜樹冠`、`<=2.0m` 接続）** を採用。
+   - **P99上位1% 客観チェックリスト検証による異常値除外（確定版）**: 広域ドローン全域（Site A: 4,439セル、Site B: 2,172セル）のうち上位1%（P99：計66セル）について、120m広域オルソ・30m拡大オルソ・X-Z断面・CloudCompareを用いて以下の5つの客観基準（Yes/No）で全数検証を実施した。
+     1. **点群連続**: 周辺120m地図で点群の外縁・欠損境界に接していない
+     2. **森林被覆**: 建物・道路・伐採地・裸地ではなく森林である（人工構造物が混入していないか）
+     3. **DEM妥当**: 断面X-Zで地表が連続し、急崖・不自然な段差がない
+     4. **林内構造**: 樹冠下に幹・枝・下層・地表の点群が十分にある（上空の数点だけでスカスカでない）
+     5. **林分連続**: 林縁や道路などと接続せず周囲と連続した林分の一部である
+   - **検証結果と統計サマリー**: 66セル中、基準を満たさない **41セル（Site A: 30セル、Site B: 11セル）** を急崖・林縁・点群端アーチファクト（Pattern A）として除外し、基準をすべて満たした **25セル（Site A: 14セル、Site B: 11セル）** を健全な開けた森林（Pattern B）として保持した。
+     - **Site A (`HiOmi`, $n = 4,409$)**: 平均 $623.33 \pm 487.15\text{ m}^3$ / 中央値 $590.38\text{ m}^3$（空隙率 平均 $44.35\%$）
+     - **Site B (`HiOmi1`, $n = 2,161$)**: 平均 $595.69 \pm 528.26\text{ m}^3$ / 中央値 $515.00\text{ m}^3$（空隙率 平均 $39.99\%$）
 
-| HiOmi (サイトA: 空隙率% 5×5×2参考) | HiOmi1 (サイトB: 空隙率% 5×5×2参考) |
-|---|---|
-| *(削除済み)* | *(削除済み)* |
+#### 確定版：広域ドローン 通過可能林内空隙体積マップ（P99客観検証・クリーニング済み）
+> カラーバー上限を `2,000 m³`（`≥ 2,000 m³`）に設定し、林内の空間構造が視認できるように描画。
 
-| HiOmi (サイトA: 体積標準 5×5×2参考) | HiOmi1 (サイトB: 体積標準 5×5×2参考) |
-|---|---|
-| *(削除済み)* | *(削除済み)* |
+![P99確定版 クリーンマップ（左: Site A / 右: Site B）](results/19_drone_p99_final/SiteA_vs_SiteB_final_side_by_side_clean.png)
+*図：P99客観検証後の確定版 通過可能林内空隙体積マップ（除外セルは白抜き・非表示）*
 
-| HiOmi (サイトA: 体積強調 5×5×2参考) | HiOmi1 (サイトB: 体積強調 5×5×2参考) |
-|---|---|
-| *(削除済み)* | *(削除済み)* |
+![P99確定版 注釈付きマップ（灰色×: 除外41セル / 青枠: 保持25セル）](results/19_drone_p99_final/SiteA_vs_SiteB_final_side_by_side_annotated.png)
+*図：検証位置の対応図（灰色 `×`＝チェックリストにより除外したPattern A、青枠＝健全な開けた森林として保持したPattern B）*
 
-| HiOmi (サイトA: 空隙率% 4×4×2確定版・未フィルタ) | HiOmi1 (サイトB: 空隙率% 4×4×2確定版・未フィルタ) |
-|---|---|
-| ![HiOmi 4x4x2未フィルタ 空隙率](results/09_drone_4x4x2_full/HiOmi_SiteA_void_map.png) | ![HiOmi1 4x4x2確定 空隙率](results/09_drone_4x4x2_full/HiOmi1_SiteB_void_map.png) |
-
-| HiOmi (サイトA: 体積強調 4×4×2確定版・未フィルタ) | HiOmi1 (サイトB: 体積強調 4×4×2確定版・未フィルタ) |
-|---|---|
-| ![HiOmi 4x4x2未フィルタ 体積強調](results/09_drone_4x4x2_full/HiOmi_SiteA_void_vol_impact_map.png) | ![HiOmi1 4x4x2確定 体積強調](results/09_drone_4x4x2_full/HiOmi1_SiteB_void_vol_impact_map.png) |
-
-| HiOmi (サイトA: 外縁外れ値自動除去 体積標準) | HiOmi1 (サイトB: 外縁外れ値自動除去 体積標準) |
-|---|---|
-| *(削除済み)* | *(削除済み)* |
-
-| HiOmi (サイトA: ポリゴン外Tukey外れ値除去 体積標準) | HiOmi1 (サイトB: ポリゴン外Tukey外れ値除去 体積標準) |
-|---|---|
-| *(削除済み)* | *(削除済み)* |
-
-#### サイトA 追加検証マップ（`cloud0_cut`・`_cnoise`・元データ外縁除去・KMLポリゴン）
-| HiOmi (サイトA: cloud0_cut 空隙率%) | HiOmi (サイトA: _cnoise版 空隙率%) |
-|---|---|
-| *(削除済み)* | *(削除済み)* |
-
-| HiOmi (サイトA: 通過可能エリアカバー率 標準) | HiOmi (サイトA: 通過可能エリアカバー率 細分化版) |
-|---|---|
-| ![HiOmi 通過可能エリア標準](results/11_drone_4x4x2_siteA_cut/HiOmi_SiteA_passable_area_map.png) | ![HiOmi 通過可能エリア細分化](results/11_drone_4x4x2_siteA_cut/HiOmi_SiteA_passable_area_map_fine.png) |
-
-| HiOmi (サイトA元データ: 外縁除去 空隙率%) | HiOmi (サイトA元データ: 外縁除去 体積標準) |
-|---|---|
-| ![HiOmi 元データ外縁除去 空隙率](results/15_drone_siteA_raw_filtered/HiOmi_SiteA_void_map.png) | ![HiOmi 元データ外縁除去 体積標準](results/15_drone_siteA_raw_filtered/HiOmi_SiteA_void_vol_standard_map.png) |
-
-| HiOmi (サイトA: KMLポリゴン外縁クリップ 空隙率%) | HiOmi (サイトA: KMLポリゴン外縁クリップ 体積標準) |
-|---|---|
-| *(削除済み)* | *(削除済み)* |
+![P99確定版 サイト別体積分布（ヒストグラム＋箱ひげ図）](results/19_drone_p99_final/SiteA_vs_SiteB_final_distribution.png)
+*図：クリーニング後のサイト別 通過可能林内空隙体積の分布比較（Site A vs Site B）*
 
 3. **林内進入入口抽出（樹冠ギャップ入口 ＋ 斜面・林縁の横向き入口、エッジ10m除外）**:
    - `4×4×2 full` の連続空隙に直接接続する進入経路を抽出。さらに `v2` では `DCHM <= 2.0m` の開放空間基準を統合し、`HiOmi`（サイトA）でギャップのみ `134`・横向きのみ `222`・両方 `145` メッシュ、`HiOmi1`（サイトB）で `49`・`109`・`74` メッシュを検出。
@@ -177,175 +152,3 @@ UAV点群の **RGB色（正規化緑度 `ExG`・明度）＋ 樹冠形状（CHM�
 - 📜 **[チャット全会話の完全記録](docs/01_CONVERSATION_FLOW_AND_SUMMARY.md)**
 - 📐 **[確定解析仕様・数式・参考文献一覧](docs/02_FINAL_DECISIONS_AND_METHODS.md)**
 - 🌐 **Google Chrome用まとめページ**: `kumataka_thesis_summary.html`（`open_in_chrome.bat` で起動）
-
----
-
-## 🆕 自動追加された最新マップ一覧
-### HiOmi_SiteA_CrossSection_and_3D ($rel)
-*(削除済み)*
-
-### HiOmi1_SiteB_CrossSection_and_3D ($rel)
-*(削除済み)*
-
-### Plot1_1-1_CrossSection_and_3D ($rel)
-![Plot1_1-1_CrossSection_and_3D](results/05_drone_3d_pockets/Plot1_1-1_CrossSection_and_3D.png)
-
-### Plot4_1-4_CrossSection_and_3D ($rel)
-![Plot4_1-4_CrossSection_and_3D](results/05_drone_3d_pockets/Plot4_1-4_CrossSection_and_3D.png)
-
-### HiOmi_SiteA_void_vol_standard_map ($rel)
-*(削除済み)*
-
-### HiOmi1_SiteB_void_vol_standard_map ($rel)
-*(削除済み)*
-
-### HiOmi_SiteA_void_vol_impact_map ($rel)
-*(削除済み)*
-
-### HiOmi_SiteA_void_vol_standard_map ($rel)
-*(削除済み)*
-
-### HiOmi_SiteA_gap_entrance_map ($rel)
-![HiOmi_SiteA_gap_entrance_map](results/12_drone_entrances/HiOmi_SiteA_gap_entrance_map.png)
-
-### HiOmi_SiteA_lateral_entrance_map ($rel)
-![HiOmi_SiteA_lateral_entrance_map](results/12_drone_entrances/HiOmi_SiteA_lateral_entrance_map.png)
-
-### HiOmi1_SiteB_gap_entrance_map ($rel)
-![HiOmi1_SiteB_gap_entrance_map](results/12_drone_entrances/HiOmi1_SiteB_gap_entrance_map.png)
-
-### HiOmi1_SiteB_lateral_entrance_map ($rel)
-![HiOmi1_SiteB_lateral_entrance_map](results/12_drone_entrances/HiOmi1_SiteB_lateral_entrance_map.png)
-
-### HiOmi_SiteA_void_vol_impact_map ($rel)
-*(削除済み)*
-
-### HiOmi_SiteA_void_vol_standard_map ($rel)
-*(削除済み)*
-
-### HiOmi_SiteA_void_map ($rel)
-*(削除済み)*
-
-### HiOmi_SiteA_void_vol_impact_map ($rel)
-*(削除済み)*
-
-### HiOmi1_SiteB_void_map ($rel)
-*(削除済み)*
-
-### HiOmi1_SiteB_void_vol_impact_map ($rel)
-*(削除済み)*
-
-### HiOmi_SiteA_void_vol_impact_map ($rel)
-*(削除済み)*
-
-### HiOmi_SiteA_void_vol_impact_map ($rel)
-*(削除済み)*
-
-### HiOmi_SiteA_void_map ($rel)
-*(削除済み)*
-
-### HiOmi_SiteA_void_vol_impact_map ($rel)
-*(削除済み)*
-
-### HiOmi1_SiteB_void_map ($rel)
-*(削除済み)*
-
-### HiOmi1_SiteB_void_vol_impact_map ($rel)
-*(削除済み)*
-
-### HiOmi_SiteA_CrossSection_and_3D ($rel)
-![HiOmi_SiteA_CrossSection_and_3D](results/05_drone_3d_pockets/HiOmi_SiteA_CrossSection_and_3D.png)
-
-### HiOmi_SiteA_void_map ($rel)
-![HiOmi_SiteA_void_map](results/05_drone_3d_pockets/HiOmi_SiteA_void_map.png)
-
-### HiOmi_SiteA_void_vol_impact_map ($rel)
-![HiOmi_SiteA_void_vol_impact_map](results/05_drone_3d_pockets/HiOmi_SiteA_void_vol_impact_map.png)
-
-### HiOmi_SiteA_void_vol_standard_map ($rel)
-![HiOmi_SiteA_void_vol_standard_map](results/05_drone_3d_pockets/HiOmi_SiteA_void_vol_standard_map.png)
-
-### HiOmi1_SiteB_CrossSection_and_3D ($rel)
-![HiOmi1_SiteB_CrossSection_and_3D](results/05_drone_3d_pockets/HiOmi1_SiteB_CrossSection_and_3D.png)
-
-### HiOmi1_SiteB_void_map ($rel)
-![HiOmi1_SiteB_void_map](results/05_drone_3d_pockets/HiOmi1_SiteB_void_map.png)
-
-### HiOmi1_SiteB_void_vol_impact_map ($rel)
-![HiOmi1_SiteB_void_vol_impact_map](results/05_drone_3d_pockets/HiOmi1_SiteB_void_vol_impact_map.png)
-
-### HiOmi1_SiteB_void_vol_standard_map ($rel)
-![HiOmi1_SiteB_void_vol_standard_map](results/05_drone_3d_pockets/HiOmi1_SiteB_void_vol_standard_map.png)
-
-### HiOmi_SiteA_void_vol_standard_map ($rel)
-![HiOmi_SiteA_void_vol_standard_map](results/09_drone_4x4x2_full/HiOmi_SiteA_void_vol_standard_map.png)
-
-### HiOmi1_SiteB_void_vol_standard_map ($rel)
-![HiOmi1_SiteB_void_vol_standard_map](results/09_drone_4x4x2_full/HiOmi1_SiteB_void_vol_standard_map.png)
-
-### HiOmi_SiteA_void_map ($rel)
-![HiOmi_SiteA_void_map](results/11_drone_4x4x2_siteA_cut/HiOmi_SiteA_void_map.png)
-
-### HiOmi_SiteA_void_vol_impact_map ($rel)
-![HiOmi_SiteA_void_vol_impact_map](results/11_drone_4x4x2_siteA_cut/HiOmi_SiteA_void_vol_impact_map.png)
-
-### HiOmi_SiteA_void_vol_standard_map ($rel)
-![HiOmi_SiteA_void_vol_standard_map](results/11_drone_4x4x2_siteA_cut/HiOmi_SiteA_void_vol_standard_map.png)
-
-### HiOmi_SiteA_void_map ($rel)
-![HiOmi_SiteA_void_map](results/13_drone_siteA_cnoise/HiOmi_SiteA_void_map.png)
-
-### HiOmi_SiteA_void_vol_impact_map ($rel)
-![HiOmi_SiteA_void_vol_impact_map](results/13_drone_siteA_cnoise/HiOmi_SiteA_void_vol_impact_map.png)
-
-### HiOmi_SiteA_void_vol_standard_map ($rel)
-![HiOmi_SiteA_void_vol_standard_map](results/13_drone_siteA_cnoise/HiOmi_SiteA_void_vol_standard_map.png)
-
-### HiOmi_SiteA_void_map ($rel)
-![HiOmi_SiteA_void_map](results/14_drone_edge_filtered/HiOmi_SiteA_void_map.png)
-
-### HiOmi_SiteA_void_vol_impact_map ($rel)
-![HiOmi_SiteA_void_vol_impact_map](results/14_drone_edge_filtered/HiOmi_SiteA_void_vol_impact_map.png)
-
-### HiOmi_SiteA_void_vol_standard_map ($rel)
-![HiOmi_SiteA_void_vol_standard_map](results/14_drone_edge_filtered/HiOmi_SiteA_void_vol_standard_map.png)
-
-### HiOmi1_SiteB_void_map ($rel)
-![HiOmi1_SiteB_void_map](results/14_drone_edge_filtered/HiOmi1_SiteB_void_map.png)
-
-### HiOmi1_SiteB_void_vol_impact_map ($rel)
-![HiOmi1_SiteB_void_vol_impact_map](results/14_drone_edge_filtered/HiOmi1_SiteB_void_vol_impact_map.png)
-
-### HiOmi1_SiteB_void_vol_standard_map ($rel)
-![HiOmi1_SiteB_void_vol_standard_map](results/14_drone_edge_filtered/HiOmi1_SiteB_void_vol_standard_map.png)
-
-### HiOmi_SiteA_void_vol_impact_map ($rel)
-![HiOmi_SiteA_void_vol_impact_map](results/15_drone_siteA_raw_filtered/HiOmi_SiteA_void_vol_impact_map.png)
-
-### HiOmi_SiteA_void_map ($rel)
-![HiOmi_SiteA_void_map](results/17_drone_siteA_polygon/HiOmi_SiteA_void_map.png)
-
-### HiOmi_SiteA_void_vol_impact_map ($rel)
-![HiOmi_SiteA_void_vol_impact_map](results/17_drone_siteA_polygon/HiOmi_SiteA_void_vol_impact_map.png)
-
-### HiOmi_SiteA_void_vol_standard_map ($rel)
-![HiOmi_SiteA_void_vol_standard_map](results/17_drone_siteA_polygon/HiOmi_SiteA_void_vol_standard_map.png)
-
-### HiOmi_SiteA_void_map ($rel)
-![HiOmi_SiteA_void_map](results/18_drone_poly_outer_filtered/HiOmi_SiteA_void_map.png)
-
-### HiOmi_SiteA_void_vol_impact_map ($rel)
-![HiOmi_SiteA_void_vol_impact_map](results/18_drone_poly_outer_filtered/HiOmi_SiteA_void_vol_impact_map.png)
-
-### HiOmi_SiteA_void_vol_standard_map ($rel)
-![HiOmi_SiteA_void_vol_standard_map](results/18_drone_poly_outer_filtered/HiOmi_SiteA_void_vol_standard_map.png)
-
-### HiOmi1_SiteB_void_map ($rel)
-![HiOmi1_SiteB_void_map](results/18_drone_poly_outer_filtered/HiOmi1_SiteB_void_map.png)
-
-### HiOmi1_SiteB_void_vol_impact_map ($rel)
-![HiOmi1_SiteB_void_vol_impact_map](results/18_drone_poly_outer_filtered/HiOmi1_SiteB_void_vol_impact_map.png)
-
-### HiOmi1_SiteB_void_vol_standard_map ($rel)
-![HiOmi1_SiteB_void_vol_standard_map](results/18_drone_poly_outer_filtered/HiOmi1_SiteB_void_vol_standard_map.png)
-
