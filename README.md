@@ -253,3 +253,99 @@ UAV点群の **RGB色（正規化緑度 `ExG`・明度）＋ 樹冠形状（CHM�
 ### HiOmi1_SiteB_void_vol_impact_map ($rel)
 *(削除済み)*
 
+### HiOmi_SiteA_CrossSection_and_3D ($rel)
+![HiOmi_SiteA_CrossSection_and_3D](results/05_drone_3d_pockets/HiOmi_SiteA_CrossSection_and_3D.png)
+
+### HiOmi_SiteA_void_map ($rel)
+![HiOmi_SiteA_void_map](results/05_drone_3d_pockets/HiOmi_SiteA_void_map.png)
+
+### HiOmi_SiteA_void_vol_impact_map ($rel)
+![HiOmi_SiteA_void_vol_impact_map](results/05_drone_3d_pockets/HiOmi_SiteA_void_vol_impact_map.png)
+
+### HiOmi_SiteA_void_vol_standard_map ($rel)
+![HiOmi_SiteA_void_vol_standard_map](results/05_drone_3d_pockets/HiOmi_SiteA_void_vol_standard_map.png)
+
+### HiOmi1_SiteB_CrossSection_and_3D ($rel)
+![HiOmi1_SiteB_CrossSection_and_3D](results/05_drone_3d_pockets/HiOmi1_SiteB_CrossSection_and_3D.png)
+
+### HiOmi1_SiteB_void_map ($rel)
+![HiOmi1_SiteB_void_map](results/05_drone_3d_pockets/HiOmi1_SiteB_void_map.png)
+
+### HiOmi1_SiteB_void_vol_impact_map ($rel)
+![HiOmi1_SiteB_void_vol_impact_map](results/05_drone_3d_pockets/HiOmi1_SiteB_void_vol_impact_map.png)
+
+### HiOmi1_SiteB_void_vol_standard_map ($rel)
+![HiOmi1_SiteB_void_vol_standard_map](results/05_drone_3d_pockets/HiOmi1_SiteB_void_vol_standard_map.png)
+
+### HiOmi_SiteA_void_vol_standard_map ($rel)
+![HiOmi_SiteA_void_vol_standard_map](results/09_drone_4x4x2_full/HiOmi_SiteA_void_vol_standard_map.png)
+
+### HiOmi1_SiteB_void_vol_standard_map ($rel)
+![HiOmi1_SiteB_void_vol_standard_map](results/09_drone_4x4x2_full/HiOmi1_SiteB_void_vol_standard_map.png)
+
+### HiOmi_SiteA_void_map ($rel)
+![HiOmi_SiteA_void_map](results/11_drone_4x4x2_siteA_cut/HiOmi_SiteA_void_map.png)
+
+### HiOmi_SiteA_void_vol_impact_map ($rel)
+![HiOmi_SiteA_void_vol_impact_map](results/11_drone_4x4x2_siteA_cut/HiOmi_SiteA_void_vol_impact_map.png)
+
+### HiOmi_SiteA_void_vol_standard_map ($rel)
+![HiOmi_SiteA_void_vol_standard_map](results/11_drone_4x4x2_siteA_cut/HiOmi_SiteA_void_vol_standard_map.png)
+
+### HiOmi_SiteA_void_map ($rel)
+![HiOmi_SiteA_void_map](results/13_drone_siteA_cnoise/HiOmi_SiteA_void_map.png)
+
+### HiOmi_SiteA_void_vol_impact_map ($rel)
+![HiOmi_SiteA_void_vol_impact_map](results/13_drone_siteA_cnoise/HiOmi_SiteA_void_vol_impact_map.png)
+
+### HiOmi_SiteA_void_vol_standard_map ($rel)
+![HiOmi_SiteA_void_vol_standard_map](results/13_drone_siteA_cnoise/HiOmi_SiteA_void_vol_standard_map.png)
+
+### HiOmi_SiteA_void_map ($rel)
+![HiOmi_SiteA_void_map](results/14_drone_edge_filtered/HiOmi_SiteA_void_map.png)
+
+### HiOmi_SiteA_void_vol_impact_map ($rel)
+![HiOmi_SiteA_void_vol_impact_map](results/14_drone_edge_filtered/HiOmi_SiteA_void_vol_impact_map.png)
+
+### HiOmi_SiteA_void_vol_standard_map ($rel)
+![HiOmi_SiteA_void_vol_standard_map](results/14_drone_edge_filtered/HiOmi_SiteA_void_vol_standard_map.png)
+
+### HiOmi1_SiteB_void_map ($rel)
+![HiOmi1_SiteB_void_map](results/14_drone_edge_filtered/HiOmi1_SiteB_void_map.png)
+
+### HiOmi1_SiteB_void_vol_impact_map ($rel)
+![HiOmi1_SiteB_void_vol_impact_map](results/14_drone_edge_filtered/HiOmi1_SiteB_void_vol_impact_map.png)
+
+### HiOmi1_SiteB_void_vol_standard_map ($rel)
+![HiOmi1_SiteB_void_vol_standard_map](results/14_drone_edge_filtered/HiOmi1_SiteB_void_vol_standard_map.png)
+
+### HiOmi_SiteA_void_vol_impact_map ($rel)
+![HiOmi_SiteA_void_vol_impact_map](results/15_drone_siteA_raw_filtered/HiOmi_SiteA_void_vol_impact_map.png)
+
+### HiOmi_SiteA_void_map ($rel)
+![HiOmi_SiteA_void_map](results/17_drone_siteA_polygon/HiOmi_SiteA_void_map.png)
+
+### HiOmi_SiteA_void_vol_impact_map ($rel)
+![HiOmi_SiteA_void_vol_impact_map](results/17_drone_siteA_polygon/HiOmi_SiteA_void_vol_impact_map.png)
+
+### HiOmi_SiteA_void_vol_standard_map ($rel)
+![HiOmi_SiteA_void_vol_standard_map](results/17_drone_siteA_polygon/HiOmi_SiteA_void_vol_standard_map.png)
+
+### HiOmi_SiteA_void_map ($rel)
+![HiOmi_SiteA_void_map](results/18_drone_poly_outer_filtered/HiOmi_SiteA_void_map.png)
+
+### HiOmi_SiteA_void_vol_impact_map ($rel)
+![HiOmi_SiteA_void_vol_impact_map](results/18_drone_poly_outer_filtered/HiOmi_SiteA_void_vol_impact_map.png)
+
+### HiOmi_SiteA_void_vol_standard_map ($rel)
+![HiOmi_SiteA_void_vol_standard_map](results/18_drone_poly_outer_filtered/HiOmi_SiteA_void_vol_standard_map.png)
+
+### HiOmi1_SiteB_void_map ($rel)
+![HiOmi1_SiteB_void_map](results/18_drone_poly_outer_filtered/HiOmi1_SiteB_void_map.png)
+
+### HiOmi1_SiteB_void_vol_impact_map ($rel)
+![HiOmi1_SiteB_void_vol_impact_map](results/18_drone_poly_outer_filtered/HiOmi1_SiteB_void_vol_impact_map.png)
+
+### HiOmi1_SiteB_void_vol_standard_map ($rel)
+![HiOmi1_SiteB_void_vol_standard_map](results/18_drone_poly_outer_filtered/HiOmi1_SiteB_void_vol_standard_map.png)
+
