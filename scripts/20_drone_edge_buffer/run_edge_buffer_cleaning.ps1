@@ -60,34 +60,72 @@ public class EdgeCellResult {
 public static class EdgeBufferHelper {
     public static List<EdgeCellResult> FilterByEdgeBuffer(double[] xs, double[] ys, double[] vols, double limitDist) {
         int n = xs.Length;
-        HashSet<string> coordSet = new HashSet<string>();
+        double minX = double.MaxValue, maxX = double.MinValue;
+        double minY = double.MaxValue, maxY = double.MinValue;
         for (int i = 0; i < n; i++) {
-            coordSet.Add(string.Format("{0:F1},{1:F1}", Math.Round(xs[i], 1), Math.Round(ys[i], 1)));
+            double rx = Math.Round(xs[i], 1);
+            double ry = Math.Round(ys[i], 1);
+            if (rx < minX) minX = rx;
+            if (rx > maxX) maxX = rx;
+            if (ry < minY) minY = ry;
+            if (ry > maxY) maxY = ry;
+        }
+
+        // Build 10m grid with 1-cell exterior padding ring
+        int gxCount = (int)Math.Round((maxX - minX) / 10.0) + 3;
+        int gyCount = (int)Math.Round((maxY - minY) / 10.0) + 3;
+        bool[,] hasCell = new bool[gxCount, gyCount];
+        for (int i = 0; i < n; i++) {
+            int gx = (int)Math.Round((xs[i] - minX) / 10.0) + 1;
+            int gy = (int)Math.Round((ys[i] - minY) / 10.0) + 1;
+            if (gx >= 0 && gx < gxCount && gy >= 0 && gy < gyCount) hasCell[gx, gy] = true;
+        }
+
+        // Flood-fill from (0,0) outside padding to identify TRUE exterior boundary only (ignore internal 1-cell holes)
+        bool[,] isExterior = new bool[gxCount, gyCount];
+        Queue<int> qx = new Queue<int>();
+        Queue<int> qy = new Queue<int>();
+        isExterior[0, 0] = true;
+        qx.Enqueue(0);
+        qy.Enqueue(0);
+        int[] dxs = { 1, -1, 0, 0 };
+        int[] dys = { 0, 0, 1, -1 };
+        while (qx.Count > 0) {
+            int cx = qx.Dequeue();
+            int cy = qy.Dequeue();
+            for (int k = 0; k < 4; k++) {
+                int nx = cx + dxs[k], ny = cy + dys[k];
+                if (nx >= 0 && nx < gxCount && ny >= 0 && ny < gyCount && !hasCell[nx, ny] && !isExterior[nx, ny]) {
+                    isExterior[nx, ny] = true;
+                    qx.Enqueue(nx);
+                    qy.Enqueue(ny);
+                }
+            }
         }
 
         int maxRing = (int)Math.Ceiling(limitDist / 10.0) + 1;
         List<EdgeCellResult> results = new List<EdgeCellResult>(n);
 
         for (int i = 0; i < n; i++) {
-            double cx = Math.Round(xs[i], 1);
-            double cy = Math.Round(ys[i], 1);
+            int cx = (int)Math.Round((xs[i] - minX) / 10.0) + 1;
+            int cy = (int)Math.Round((ys[i] - minY) / 10.0) + 1;
             double minEdge = 999.0;
 
             for (int ring = 1; ring <= maxRing; ring++) {
-                bool foundMissing = false;
+                bool foundExt = false;
                 for (int dx = -ring; dx <= ring; dx++) {
                     for (int dy = -ring; dy <= ring; dy++) {
                         if (Math.Abs(dx) != ring && Math.Abs(dy) != ring) continue;
-                        double nx = Math.Round(cx + dx * 10.0, 1);
-                        double ny = Math.Round(cy + dy * 10.0, 1);
-                        if (!coordSet.Contains(string.Format("{0:F1},{1:F1}", nx, ny))) {
+                        int nx = cx + dx, ny = cy + dy;
+                        bool ext = (nx < 0 || nx >= gxCount || ny < 0 || ny >= gyCount) || isExterior[nx, ny];
+                        if (ext) {
                             double d = Math.Sqrt(dx * dx + dy * dy) * 10.0;
                             if (d < minEdge) minEdge = d;
-                            foundMissing = true;
+                            foundExt = true;
                         }
                     }
                 }
-                if (foundMissing && (ring * 10.0) >= minEdge) break;
+                if (foundExt && (ring * 10.0) >= minEdge) break;
             }
 
             EdgeCellResult r = new EdgeCellResult();
