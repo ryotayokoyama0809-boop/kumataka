@@ -65,8 +65,8 @@ public static class MapryOverlayHelper {
         var plotXs = new Dictionary<string, List<double>>();
         var plotYs = new Dictionary<string, List<double>>();
 
-        string[] shps = Directory.GetFiles(rootDir, "*gps*.shp", SearchOption.AllDirectories);
-        Regex rxPlot = new Regex(@"([12]-[1-4])");
+        string[] shps = Directory.GetFiles(rootDir, "*.shp", SearchOption.AllDirectories);
+        Regex rxPlot = new Regex(@"([12][-_][1-4])");
 
         foreach (string shpPath in shps) {
             if (shpPath.ToLowerInvariant().Contains("\\github\\")) continue;
@@ -87,7 +87,8 @@ public static class MapryOverlayHelper {
                     string s = Encoding.UTF8.GetString(rec);
                     if (!rxPlot.IsMatch(s)) s = Encoding.GetEncoding(932).GetString(rec);
                     Match m = rxPlot.Match(s);
-                    labels.Add(m.Success ? m.Groups[1].Value : "");
+                    string lbl = m.Success ? m.Groups[1].Value.Replace('_', '-') : "";
+                    labels.Add(lbl);
                 }
             }
 
@@ -108,15 +109,21 @@ public static class MapryOverlayHelper {
                             double x = br.ReadDouble();
                             double y = br.ReadDouble();
                             string lbl = (idx < labels.Count) ? labels[idx] : "";
-                            if (!string.IsNullOrEmpty(lbl) && x > 100 && x < 180 && y > 20 && y < 50) {
-                                double ux, uy;
-                                LatLonToUtm53N(y, x, out ux, out uy);
-                                if (!plotXs.ContainsKey(lbl)) {
-                                    plotXs[lbl] = new List<double>();
-                                    plotYs[lbl] = new List<double>();
+                            if (!string.IsNullOrEmpty(lbl)) {
+                                double ux = 0, uy = 0;
+                                if (x > 100 && x < 180 && y > 20 && y < 50) {
+                                    LatLonToUtm53N(y, x, out ux, out uy);
+                                } else if (x > 500000 && x < 700000 && y > 3500000 && y < 4200000) {
+                                    ux = x; uy = y;
                                 }
-                                plotXs[lbl].Add(ux);
-                                plotYs[lbl].Add(uy);
+                                if (ux > 0) {
+                                    if (!plotXs.ContainsKey(lbl)) {
+                                        plotXs[lbl] = new List<double>();
+                                        plotYs[lbl] = new List<double>();
+                                    }
+                                    plotXs[lbl].Add(ux);
+                                    plotYs[lbl].Add(uy);
+                                }
                             }
                         }
                     }
