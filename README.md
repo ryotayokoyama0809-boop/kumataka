@@ -361,3 +361,6 @@ flowchart LR
 ### SiteA_vs_SiteB_edge_cleaned_distribution_20261207_163641 ($rel)
 ![SiteA_vs_SiteB_edge_cleaned_distribution_20261207_163641](results/20_drone_edge_buffer/SiteA_vs_SiteB_edge_cleaned_distribution_20261207_163641.png)
 
+### SiteA_vs_SiteB_with_mapry_plots_20261207_182103 ($rel)
+![SiteA_vs_SiteB_with_mapry_plots_20261207_182103](results/19_drone_p99_final/SiteA_vs_SiteB_with_mapry_plots_20261207_182103.png)
+
