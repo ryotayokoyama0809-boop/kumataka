@@ -71,17 +71,51 @@ public static class EdgeBufferHelper {
             if (ry > maxY) maxY = ry;
         }
 
-        // Build 10m grid with 1-cell exterior padding ring
-        int gxCount = (int)Math.Round((maxX - minX) / 10.0) + 3;
-        int gyCount = (int)Math.Round((maxY - minY) / 10.0) + 3;
+        // Build 10m grid with padding ring (pad = 6 cells = 60m) for morphological closing
+        int pad = 6;
+        int closeR = 3; // 30m closing radius seals narrow notches/road cracks (like Site B bottom-right) without shifting outer boundary
+        int gxCount = (int)Math.Round((maxX - minX) / 10.0) + 1 + pad * 2;
+        int gyCount = (int)Math.Round((maxY - minY) / 10.0) + 1 + pad * 2;
         bool[,] hasCell = new bool[gxCount, gyCount];
         for (int i = 0; i < n; i++) {
-            int gx = (int)Math.Round((xs[i] - minX) / 10.0) + 1;
-            int gy = (int)Math.Round((ys[i] - minY) / 10.0) + 1;
+            int gx = (int)Math.Round((xs[i] - minX) / 10.0) + pad;
+            int gy = (int)Math.Round((ys[i] - minY) / 10.0) + pad;
             if (gx >= 0 && gx < gxCount && gy >= 0 && gy < gyCount) hasCell[gx, gy] = true;
         }
 
-        // Flood-fill from (0,0) outside padding to identify TRUE exterior boundary only (ignore internal 1-cell holes)
+        // Step A: Dilate by closeR (30m)
+        bool[,] dilated = new bool[gxCount, gyCount];
+        for (int x = 0; x < gxCount; x++) {
+            for (int y = 0; y < gyCount; y++) {
+                if (!hasCell[x, y]) continue;
+                for (int dx = -closeR; dx <= closeR; dx++) {
+                    for (int dy = -closeR; dy <= closeR; dy++) {
+                        if (dx * dx + dy * dy > closeR * closeR) continue;
+                        int nx = x + dx, ny = y + dy;
+                        if (nx >= 0 && nx < gxCount && ny >= 0 && ny < gyCount) dilated[nx, ny] = true;
+                    }
+                }
+            }
+        }
+
+        // Step B: Erode by closeR (30m) -> closed forest footprint
+        bool[,] closed = new bool[gxCount, gyCount];
+        for (int x = 0; x < gxCount; x++) {
+            for (int y = 0; y < gyCount; y++) {
+                if (!dilated[x, y]) continue;
+                bool allOn = true;
+                for (int dx = -closeR; dx <= closeR && allOn; dx++) {
+                    for (int dy = -closeR; dy <= closeR && allOn; dy++) {
+                        if (dx * dx + dy * dy > closeR * closeR) continue;
+                        int nx = x + dx, ny = y + dy;
+                        if (nx < 0 || nx >= gxCount || ny < 0 || ny >= gyCount || !dilated[nx, ny]) allOn = false;
+                    }
+                }
+                closed[x, y] = allOn;
+            }
+        }
+
+        // Step C: Flood-fill from (0,0) outside closed footprint to identify TRUE smooth exterior boundary
         bool[,] isExterior = new bool[gxCount, gyCount];
         Queue<int> qx = new Queue<int>();
         Queue<int> qy = new Queue<int>();
@@ -95,7 +129,7 @@ public static class EdgeBufferHelper {
             int cy = qy.Dequeue();
             for (int k = 0; k < 4; k++) {
                 int nx = cx + dxs[k], ny = cy + dys[k];
-                if (nx >= 0 && nx < gxCount && ny >= 0 && ny < gyCount && !hasCell[nx, ny] && !isExterior[nx, ny]) {
+                if (nx >= 0 && nx < gxCount && ny >= 0 && ny < gyCount && !closed[nx, ny] && !isExterior[nx, ny]) {
                     isExterior[nx, ny] = true;
                     qx.Enqueue(nx);
                     qy.Enqueue(ny);
@@ -107,8 +141,8 @@ public static class EdgeBufferHelper {
         List<EdgeCellResult> results = new List<EdgeCellResult>(n);
 
         for (int i = 0; i < n; i++) {
-            int cx = (int)Math.Round((xs[i] - minX) / 10.0) + 1;
-            int cy = (int)Math.Round((ys[i] - minY) / 10.0) + 1;
+            int cx = (int)Math.Round((xs[i] - minX) / 10.0) + pad;
+            int cy = (int)Math.Round((ys[i] - minY) / 10.0) + pad;
             double minEdge = 999.0;
 
             for (int ring = 1; ring <= maxRing; ring++) {
