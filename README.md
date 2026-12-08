@@ -364,3 +364,18 @@ flowchart LR
 ### SiteA_vs_SiteB_with_mapry_plots_20261207_182103 ($rel)
 ![SiteA_vs_SiteB_with_mapry_plots_20261207_182103](results/19_drone_p99_final/SiteA_vs_SiteB_with_mapry_plots_20261207_182103.png)
 
+### SiteA_vs_SiteB_with_mapry_plots_20261208_131431 ($rel)
+![SiteA_vs_SiteB_with_mapry_plots_20261208_131431](results/19_drone_p99_final/SiteA_vs_SiteB_with_mapry_plots_20261208_131431.png)
+
+### SiteA_vs_SiteB_edge_cleaned_annotated_20261208_011414 ($rel)
+![SiteA_vs_SiteB_edge_cleaned_annotated_20261208_011414](results/20_drone_edge_buffer/SiteA_vs_SiteB_edge_cleaned_annotated_20261208_011414.png)
+
+### SiteA_vs_SiteB_edge_cleaned_clean_20261208_011414 ($rel)
+![SiteA_vs_SiteB_edge_cleaned_clean_20261208_011414](results/20_drone_edge_buffer/SiteA_vs_SiteB_edge_cleaned_clean_20261208_011414.png)
+
+### SiteA_vs_SiteB_edge_cleaned_distribution_20261208_011414 ($rel)
+![SiteA_vs_SiteB_edge_cleaned_distribution_20261208_011414](results/20_drone_edge_buffer/SiteA_vs_SiteB_edge_cleaned_distribution_20261208_011414.png)
+
+### kumataka_442_diagonal_concept ($rel)
+![kumataka_442_diagonal_concept](results/kumataka_442_diagonal_concept.png)
+
