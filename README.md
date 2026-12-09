@@ -102,6 +102,12 @@ flowchart LR
 
 > スコア微調整版（`CompositeScore >= 54.5, Linearity3D >= 0.86, Planarity3D <= 0.11`）では、人間確定止まり木を **100%（11/11）保持** したまま下位ノイズを除外可能。
 
+![ドローン止まり木 点分布マップ（51mバッファなし・P99全域）](results/21_drone_perches/Drone_Perches_PointMap_NoEdgeBuffer_P99Full.png)
+*図7：51m外縁バッファ制限なし（P99クリーン全域）のドローン止まり木 点分布マップ（Site A vs Site B）*
+
+![ドローン止まり木 10m密度マップ（51mバッファなし・P99全域）](results/21_drone_perches/Drone_Perches_10m_Density_Map.png)
+*図8：51m外縁バッファ制限なし（P99クリーン全域）の10mメッシュ別 止まり木密度マップ（Site A vs Site B）*
+
 ---
 
 ### 4. 階層別 水平連続空隙解析（1m刻みスライス + 4生態階層）
