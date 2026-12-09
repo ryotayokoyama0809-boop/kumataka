@@ -130,8 +130,8 @@ flowchart LR
 ![5m階層別 水平連続回廊マップ（連結成分色分け）](results/22_drone_horizontal_void/SiteA_vs_SiteB_5mStrata_ConnectedCorridors.png)
 *図9：5階層別（0–5m〜20m–）水平連結回廊マップ（同一色＝水平に途切れず連結している空間、濃青＝最大連結回廊）*
 
-![5m階層別 水平連結性・層厚濃淡マップ](results/22_drone_horizontal_void/SiteA_vs_SiteB_5mStrata_Horizontal_Connectivity.png)
-*図10：5階層別（0–5m〜20m–）統一カラースケール濃淡マップ（色の濃さ＝各5m階層内の通過可能高さ厚み 1m〜5m）*
+![5m階層別 層厚5色分けマップ](results/22_drone_horizontal_void/SiteA_vs_SiteB_5mStrata_Thickness_ColorCoded.png)
+*図10：5階層別（0–5m〜20m–）層厚5色分けマップ（1m=水色 / 2m=緑 / 3m=黄 / 4m=橙 / 5m=赤紫）*
 
 ![高さ別 水平連結性プロファイル（0–25m）](results/22_drone_horizontal_void/SiteA_vs_SiteB_Horizontal_Profile_Chart.png)
 *図11：1m刻み（0–25m）の通過可能面積率（左）および最大連結回廊シェア（右）の垂直プロファイル*
@@ -155,8 +155,22 @@ flowchart LR
 ![CHM比較マップ（Site A vs Site B）](results/23_chm_515_dbh60/SiteA_vs_SiteB_CHM_Map.png)
 *図15：樹冠高モデル CHM（DSM - DTM、0.5m解像度）のサイト間比較*
 
-![DBH 60cm以上 大径木色別マップ](results/23_chm_515_dbh60/SiteA_vs_SiteB_DBH60cm_BigTrees_Map.png)
-*図16：胸高直径（1.3m）60cm以上の大径木候補 4階級色分けマップ（金＝60–75cm / 橙＝75–90cm / 赤＝90–120cm / 紫＝120cm+）*
+![DBH 60cm以上 大径木色別マップ（プロット位置付き）](results/23_chm_515_dbh60/SiteA_vs_SiteB_DBH60cm_BigTrees_WithPlots.png)
+*図16：胸高直径（1.3m）60cm以上の大径木候補 4階級色分け ＋ mapryプロット位置（赤枠＝記録あり / 青枠＝記録なし）*
+
+---
+
+### 6. 止まり木密度 × 樹種判別（針葉樹林 vs 広葉樹林）重ね合わせ解析
+10mメッシュ単位で「ドローン抽出止まり木密度」と「樹種判別（針葉樹 vs 広葉樹）」を空間結合し、どちらの林相で止まり木が多いかを定量比較（`drone_perch_vs_species/`）。
+
+| サイト | 針葉樹林（`本/ha` / 出現セル率） | 広葉樹林（`本/ha` / 出現セル率） | 広葉樹 / 針葉樹 比 |
+| :--- | :---: | :---: | :---: |
+| **Site A (`HiOmi`)** | `25.01 本/ha` (560本 / 22.39ha, 18.6%) | **`44.37 本/ha`** (701本 / 15.80ha, 27.6%) | **1.77 倍** |
+| **Site B (`HiOmi1`)** | `64.50 本/ha` (703本 / 10.90ha, 36.3%) | **`110.39 本/ha`** (935本 / 8.47ha, 52.1%) | **1.71 倍** |
+| **両サイト合計** | `37.94 本/ha` (1,263本 / 33.29ha, 24.4%) | **`67.41 本/ha`** (1,636本 / 24.27ha, 36.1%) | **1.78 倍** |
+
+![止まり木密度 × 樹種重ね合わせマップ](results/24_perch_vs_species/SiteA_vs_SiteB_Perch_on_Species_Overlay.png)
+*図17：針葉樹林（緑）vs 広葉樹林（淡黄）上への止まり木密度重ね合わせマップ ＆ 林相別止まり木密度比較グラフ*
 
 ---
 
