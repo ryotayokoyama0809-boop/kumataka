@@ -30,10 +30,11 @@ del /q "results\22_drone_horizontal_void\SiteA_vs_SiteB_5mStrata_Horizontal_Conn
 del /q "results\22_drone_horizontal_void\SiteA_vs_SiteB_4Strata_Horizontal_Connectivity.png" 2>nul
 del /q "results\23_chm_515_dbh60\SiteA_vs_SiteB_DBH60cm_BigTrees_Map.png" 2>nul
 
-REM ---- 3. Commit and push ----
+REM ---- 3. Pull remote changes, commit and push ----
 git add -A
 git commit -m "Update README and results: perch maps, horizontal void strata (5-color), CHM/5-15m overlay, DBH60cm trees with plots, perch vs species"
-git push
+git pull --rebase --autostash origin main
+git push -u origin main
 if errorlevel 1 (
     echo.
     echo [WARN] git push failed. Check network / credentials / branch, then run: git push
