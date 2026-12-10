@@ -465,3 +465,6 @@ flowchart LR
 ### kumataka_442_diagonal_concept ($rel)
 ![kumataka_442_diagonal_concept](results/kumataka_442_diagonal_concept.png)
 
+### SiteA_vs_SiteB_5to15m_Void_Overlay_ColorCoded ($rel)
+![SiteA_vs_SiteB_5to15m_Void_Overlay_ColorCoded](results/23_chm_515_dbh60/SiteA_vs_SiteB_5to15m_Void_Overlay_ColorCoded.png)
+
