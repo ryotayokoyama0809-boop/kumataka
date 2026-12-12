@@ -174,6 +174,35 @@ flowchart LR
 
 ---
 
+### 7. プロット `2-1` 追加後 ドローン vs `mapry` 連続空隙比較（順位相関・一致度評価）
+`2-1` の実位置特定を反映し、全7プロット（Site A: `1-1〜1-4` / Site B: `2-1, 2-2, 2-3`）の `4×4×2 full` 連続空隙体積を再集計した。レンジの広いデータの影響を受けにくい **スピアマン順位相関係数（$\rho$）** と、手法間誤差（$\text{m}^3$）を示す **RMSE・MAE** を併用している。
+
+- **Pearson $r = 0.9875$ / Spearman $\rho = 0.8571$ / RMSE $= 66.22\text{ m}^3$ / MAE $= 48.50\text{ m}^3$**（$n = 7$）
+
+![ドローン vs mapry 4x4x2 相関散布図（2-1追加・Spearman対応）](results/25_drone_vs_mapry_v2/Drone_vs_Mapry_4x4x2_Correlation_With_2_1_v2_GroundDTM.png)
+*図18：プロット 2-1 追加後のドローン vs mapry 連続空隙一致度（Pearson $r$・Spearman $\rho$・RMSE・MAE）*
+
+---
+
+### 8. `0–10 m` 水平連続空隙・地形（尾根/谷・傾斜角）・3D法線距離 下層植生密度
+- **`0–10 m` 水平連続空隙重ね合わせマップ**: 地上 `0–10 m`（1 m × 10層）の通過可能厚みを5色で可視化。
+- **尾根/谷マップ（TPI）＆ 傾斜角マップ**: UAV `1.0 m` DTM（森林下高精細地表）から TPI（尾根/谷）および傾斜角（5階級）を算出。
+- **非正規化 3D法線距離 下層植生密度（全8プロット）**: 標高正規化を行わず、DTM 3Dメッシュへの最短法線距離 `0.20–1.30 m` 層を切り出し、3Dボクセル占有率・点密度を比較。
+
+![0-10m水平空隙重ね合わせマップ](results/26_void_0to10m/SiteA_vs_SiteB_0to10m_Void_Overlay_ColorCoded.png)
+*図19：0–10m 水平連続空隙重ね合わせマップ（水色 1–2m / 緑 3–4m / 黄 5–6m / 橙 7–8m / 赤 9–10m）*
+
+![尾根谷地形分類マップ](results/27_terrain_slope/SiteA_vs_SiteB_Ridge_Valley_Landform_Map.png)
+*図20：1.0m UAV DTM による尾根・谷地形分類マップ（TPI + 10m等高線 + 全8プロット）*
+
+![傾斜角マップ](results/27_terrain_slope/SiteA_vs_SiteB_Slope_Angle_Map.png)
+*図21：1.0m UAV DTM による斜面傾斜角マップ（0–15° / 15–25° / 25–35° / 35–45° / 45°+）*
+
+![DTM 3D法線距離 下層植生密度](results/28_understory_3d_dtm/Understory_3D_NormalDist_Density_All8Plots.png)
+*図22：DTM最短3D法線距離（0.20–1.30m）による非正規化 下層植生密度比較（全8プロット）*
+
+---
+
 ## 📂 過去の作業・他解析の記録（クリックで開閉）
 
 <details>
@@ -280,6 +309,9 @@ flowchart LR
 </details>
 
 ---
+
+<details>
+<summary><b>🆕 自動追加された最新マップ一覧（クリックで開閉）</b></summary>
 
 ## 🆕 自動追加された最新マップ一覧
 ### HiOmi_SiteA_CrossSection_and_3D ($rel)
@@ -470,4 +502,6 @@ flowchart LR
 
 ### SiteA_vs_SiteB_5to15m_Void_Overlay ($rel)
 ![SiteA_vs_SiteB_5to15m_Void_Overlay](results/23_chm_515_dbh60/SiteA_vs_SiteB_5to15m_Void_Overlay.png)
+
+</details>
 
