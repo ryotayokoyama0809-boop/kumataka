@@ -537,3 +537,9 @@ flowchart LR
 ### fig1_nrd_heatmap ($rel)
 ![fig1_nrd_heatmap](results/29_multiscale_threshold_triage/fig1_nrd_heatmap.png)
 
+### SiteA_vs_SiteB_Species_1m_Map ($rel)
+![SiteA_vs_SiteB_Species_1m_Map](results/10_drone_tree_species/SiteA_vs_SiteB_Species_1m_Map.png)
+
+### SiteA_vs_SiteB_Species_1m_Map ($rel)
+![SiteA_vs_SiteB_Species_1m_Map](results/24_perch_vs_species/SiteA_vs_SiteB_Species_1m_Map.png)
+
