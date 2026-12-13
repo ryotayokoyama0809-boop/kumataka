@@ -543,3 +543,12 @@ flowchart LR
 ### SiteA_vs_SiteB_Species_1m_Map ($rel)
 ![SiteA_vs_SiteB_Species_1m_Map](results/24_perch_vs_species/SiteA_vs_SiteB_Species_1m_Map.png)
 
+### SiteA_vs_SiteB_Perch_on_Species_1m_Overlay ($rel)
+![SiteA_vs_SiteB_Perch_on_Species_1m_Overlay](results/10_drone_tree_species/SiteA_vs_SiteB_Perch_on_Species_1m_Overlay.png)
+
+### SiteA_vs_SiteB_Perch_on_Species_1m_Overlay ($rel)
+![SiteA_vs_SiteB_Perch_on_Species_1m_Overlay](results/24_perch_vs_species/SiteA_vs_SiteB_Perch_on_Species_1m_Overlay.png)
+
+### SiteA_vs_SiteB_0to10m_Void_Overlay_Monochrome ($rel)
+![SiteA_vs_SiteB_0to10m_Void_Overlay_Monochrome](results/26_void_0to10m/SiteA_vs_SiteB_0to10m_Void_Overlay_Monochrome.png)
+
