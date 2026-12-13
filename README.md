@@ -203,6 +203,35 @@ flowchart LR
 
 ---
 
+### 9. C2M 3D法線距離 下層遮蔽率（NRD）＆ 統合統計解析・4類型トリアージマップ（`merged_13_14` 一本化版）
+- **全8プロット ＆ 広域UAV C2M NRD（`0.20–1.30 m`）**: Open3D BVH を用い、0.5m DTM メッシュへの符号付き3D法線距離から下層植生遮蔽率 `NRD` を算出（Site A 平均 `46.3%` / Site B 平均 `42.2%`）。
+- **統合統計解析（`1-3`・`1-4` 統合 `n=6`、Spearman $|\rho| \ge 0.80$ 重複除外後 12 独立変数）**:
+  - **最も強く分離した 2 変数（$|r_{rb}| = 1.000, p = 0.100$）**: **樹冠高のばらつき（`chm_std`：`5.10 m` vs `2.99 m`）** と **最寄り進入入口距離（`dist_entrance_min`：`25.5 m` vs `53.9 m`）**。上位 2 変数 CART 交差検証正答率は **`100.0%`**。
+  - **下層遮蔽率（UAV NRD `10m/15m`）**: 効果量 $|r_{rb}| = 0.778$（狩りあり中央値 `57.0%` vs なし `37.3%`）と上位に浮上。
+
+![全8プロット C2M NRD 比較図](results/28_understory_3d_dtm/Fig_All8Plots_C2M_NRD_Summary_For_Professor.png)
+*図23：全8プロット C2M（3D法線距離 0.20–1.30m）下層植生遮蔽率 NRD の比較（棒グラフ＋1m平面図）*
+
+![広域UAV C2M NRD マップ](results/28_understory_3d_dtm/SiteA_vs_SiteB_WideArea_C2M_NRD_Map.png)
+*図24：広域UAV C2M 下層植生遮蔽率 NRD マップ（青＝疎 / 黄＝中 / 赤＝密 ＋ 全プロット位置）*
+
+![精選独立変数 群間比較箱ひげ図](results/29_multiscale_threshold_triage/fig2_nrd_boxplots.png)
+*図25：NRD統合・重複除外後の独立変数による群間比較（箱ひげ図＋全プロット点）*
+
+![広域PCAバイプロット](results/29_multiscale_threshold_triage/fig3_nrd_pca_biplot.png)
+*図26：広域背景PCA（25m移動窓・NRD統合版）とプロット投影*
+
+![独立上位2変数 CART決定木](results/29_multiscale_threshold_triage/fig4_nrd_cart.png)
+*図27：独立上位2変数（CHM標準偏差 × 最寄り入口距離）による決定木（LOOCV 100.0%）*
+
+![4類型トリアージマップ試作](results/29_multiscale_threshold_triage/fig5_triage_map_SiteA_vs_SiteB.png)
+*図28：4類型トリアージマップ試作（保全・最優先間伐・中長期誘導・対象外）*
+
+![空隙不足量マップ](results/29_multiscale_threshold_triage/fig6_void_deficit_map_SiteA_vs_SiteB.png)
+*図29：間伐優先エリア（Type B）における 3D連続空隙不足量 $\Delta V$ マップ*
+
+---
+
 ## 📂 過去の作業・他解析の記録（クリックで開閉）
 
 <details>
@@ -504,4 +533,7 @@ flowchart LR
 ![SiteA_vs_SiteB_5to15m_Void_Overlay](results/23_chm_515_dbh60/SiteA_vs_SiteB_5to15m_Void_Overlay.png)
 
 </details>
+
+### fig1_nrd_heatmap ($rel)
+![fig1_nrd_heatmap](results/29_multiscale_threshold_triage/fig1_nrd_heatmap.png)
 
