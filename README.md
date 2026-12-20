@@ -552,3 +552,6 @@ flowchart LR
 ### SiteA_vs_SiteB_0to10m_Void_Overlay_Monochrome ($rel)
 ![SiteA_vs_SiteB_0to10m_Void_Overlay_Monochrome](results/26_void_0to10m/SiteA_vs_SiteB_0to10m_Void_Overlay_Monochrome.png)
 
+### SiteA_vs_SiteB_0to10m_Void_Overlay_Monochrome ($rel)
+![SiteA_vs_SiteB_0to10m_Void_Overlay_Monochrome](results/22_drone_horizontal_void/SiteA_vs_SiteB_0to10m_Void_Overlay_Monochrome.png)
+
