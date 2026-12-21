@@ -1,0 +1,26 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261205195218
+Username: LAPTOP-5N7UIMRA\yyyok
+RunAs User: LAPTOP-5N7UIMRA\yyyok
+Configuration Name: 
+Machine: LAPTOP-5N7UIMRA (Microsoft Windows NT 10.0.26300.0)
+Host Application: powershell -NoProfile -ExecutionPolicy Bypass -File D:\shigatyousa\antigravity\drone_void_4x4x2_full_siteA_cut\export_siteA_volume_las.ps1
+Process ID: 25208
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is D:\shigatyousa\antigravity\drone_void_4x4x2_full_siteA_cut\export_volume_las_log.txt
+[OK] cloud0_cut.las を採用: D:\shigatyousa\antigravity\HiOmi\lidars\terra_las_1_4\cloud0_cut.las
+
+完了！通過可能エリアマップ: D:\shigatyousa\antigravity\drone_void_4x4x2_full_siteA_cut\HiOmi_SiteA_passable_area_map.png
+**********************
+Windows PowerShell transcript end
+End time: 20261205195643
+**********************

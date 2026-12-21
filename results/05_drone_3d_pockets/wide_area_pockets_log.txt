@@ -1,0 +1,35 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261205140023
+Username: LAPTOP-5N7UIMRA\yyyok
+RunAs User: LAPTOP-5N7UIMRA\yyyok
+Configuration Name: 
+Machine: LAPTOP-5N7UIMRA (Microsoft Windows NT 10.0.26300.0)
+Host Application: powershell.exe -NoProfile -ExecutionPolicy Bypass -File D:\shigatyousa\antigravity\drone_void_3d_pockets\run_wide_area_hiomi_pockets.ps1
+Process ID: 20768
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is D:\shigatyousa\antigravity\drone_void_3d_pockets\wide_area_pockets_log.txt
+==================================================================
+ 広域UAV LiDAR (HiOmi / HiOmi1 全域) 3D連続空隙ポケット解析
+ 設定: Voxel=0.5m | Window=5x5x2 (2.5x2.5x1.0m) | 6近傍 | HAG>=0.2m
+==================================================================
+
+  [HiOmi_SiteA 完了] 総林内空気=5,318,599.0m³ | 通過可能空隙=2,122,335.6m³ (39.90%) | 全ポケット数=30,408個 (地表到達=1,344個, 最大ポケット=817,397.6m³)
+
+  [HiOmi1_SiteB 完了] 総林内空気=2,656,092.3m³ | 通過可能空隙=1,026,820.4m³ (38.66%) | 全ポケット数=14,938個 (地表到達=516個, 最大ポケット=829,246.9m³)
+==================================================================
+ 広域ドローン (HiOmi / HiOmi1 全域) 解析完了！
+ 全体サマリー: D:\shigatyousa\antigravity\drone_void_3d_pockets\wide_area_sites_summary.csv
+==================================================================
+**********************
+Windows PowerShell transcript end
+End time: 20261205141551
+**********************

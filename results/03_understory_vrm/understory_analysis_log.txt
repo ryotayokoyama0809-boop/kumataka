@@ -1,0 +1,43 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261127172844
+Username: LAPTOP-5N7UIMRA\yyyok
+RunAs User: LAPTOP-5N7UIMRA\yyyok
+Configuration Name: 
+Machine: LAPTOP-5N7UIMRA (Microsoft Windows NT 10.0.26200.0)
+Host Application: powershell.exe -NoProfile -ExecutionPolicy Bypass -File D:\shigatyousa\antigravity\understory_analysis\analyze_understory.ps1
+Process ID: 27920
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is D:\shigatyousa\antigravity\understory_analysis\understory_analysis_log.txt
+==========================================================
+ 下層遮蔽率・地表粗度・地形指標 解析プログラム
+==========================================================
+Found in D:\shigatyousa\antigravity\shigatyousa\kasousyahei:
+  - 1-2_0.2.las
+  - 1-2_1.3.las
+  - 1-2_dtm.ply
+  - 1-3_dtm.ply
+  - 2-4_dtm.ply
+  - 1-1_0.2.las
+  - 1-1_1.3.las
+  - 1-1_dtm.ply
+  - 2-2_dtm.ply
+  - 2-3_dtm.ply
+  Plot 1-1 (面積 95.7m²): [地形粗度VRM=0.07921] [0-0.2m] 5cmボクセル密度=1390.7個/m², 点密度=39700点/m² | [0.2-1.3m] 遮蔽率=22.7% (7425点/m²) | 傾斜=42.0°
+  Plot 1-2 (面積 89.8m²): [地形粗度VRM=0.02337] [0-0.2m] 5cmボクセル密度=1400.8個/m², 点密度=76351点/m² | [0.2-1.3m] 遮蔽率=35.8% (15055点/m²) | 傾斜=35.8°
+
+==========================================================
+ 解析完了！ 結果CSV: D:\shigatyousa\antigravity\understory_analysis\understory_summary.csv
+==========================================================
+**********************
+Windows PowerShell transcript end
+End time: 20261127172852
+**********************

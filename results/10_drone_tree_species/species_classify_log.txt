@@ -1,0 +1,31 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261205133254
+Username: LAPTOP-5N7UIMRA\yyyok
+RunAs User: LAPTOP-5N7UIMRA\yyyok
+Configuration Name: 
+Machine: LAPTOP-5N7UIMRA (Microsoft Windows NT 10.0.26300.0)
+Host Application: powershell.exe -NoProfile -ExecutionPolicy Bypass -File D:\shigatyousa\antigravity\drone_tree_species\classify_species_wide.ps1
+Process ID: 17396
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is D:\shigatyousa\antigravity\drone_tree_species\species_classify_log.txt
+==================================================================
+ 広域ドローン (HiOmi / HiOmi1) 針葉樹 vs 広葉樹 樹種判別
+ (RGB色情報 + CHM樹形尖り度 + レーザー透過率 統合分類)
+==================================================================
+  [HiOmi_SiteA] 森林セル=4348 | 針葉樹=2266 (52.1%) | 広葉樹=1675 (38.5%) | 混交=407 (9.4%)
+  [HiOmi1_SiteB] 森林セル=2164 | 針葉樹=1124 (51.9%) | 広葉樹=872 (40.3%) | 混交=168 (7.8%)
+Saved map: D:\shigatyousa\antigravity\drone_tree_species\HiOmi_SiteA_species_map.png
+Saved map: D:\shigatyousa\antigravity\drone_tree_species\HiOmi1_SiteB_species_map.png
+**********************
+Windows PowerShell transcript end
+End time: 20261205134323
+**********************

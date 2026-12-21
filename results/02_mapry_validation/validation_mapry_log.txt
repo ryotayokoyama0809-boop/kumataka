@@ -1,0 +1,31 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261125210504
+Username: LAPTOP-5N7UIMRA\yyyok
+RunAs User: LAPTOP-5N7UIMRA\yyyok
+Configuration Name: 
+Machine: LAPTOP-5N7UIMRA (Microsoft Windows NT 10.0.26200.0)
+Host Application: powershell.exe -NoProfile -ExecutionPolicy Bypass -File D:\shigatyousa\antigravity\validation_mapry\run_mapry_validation.ps1
+Process ID: 40260
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is D:\shigatyousa\antigravity\validation_mapry\validation_mapry_log.txt
+=====================================================
+ mapry 精度検証プログラム (現地毎木調査 vs mapry点群)
+ (DBH・樹高・最下枝高の自動計測 & R² / RMSE 算出)
+=====================================================
+
+=====================================================
+ mapry 精度検証完了！ 結果: D:\shigatyousa\antigravity\validation_mapry\validation_mapry_results.csv
+=====================================================
+**********************
+Windows PowerShell transcript end
+End time: 20261125210823
+**********************

@@ -1,0 +1,237 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261204113841
+Username: LAPTOP-5N7UIMRA\yyyok
+RunAs User: LAPTOP-5N7UIMRA\yyyok
+Configuration Name: 
+Machine: LAPTOP-5N7UIMRA (Microsoft Windows NT 10.0.26300.0)
+Host Application: powershell.exe -NoProfile -ExecutionPolicy Bypass -File D:\shigatyousa\antigravity\drone_comparison\inspect_drone_data.ps1
+Process ID: 8924
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is D:\shigatyousa\antigravity\drone_comparison\drone_inspect_log.txt
+==========================================================
+ ドローンデータ (HiOmi / HiOmi1) & GPS四隅 確認スクリプト
+==========================================================
+
+[1] Found HiOmi / HiOmi1 LAS files (78):
+  - D:\shigatyousa\antigravity\HiOmi\lidars\.temp\PointCloud\Block0\lidar_cloud.las (1,492.9 MB)
+  - D:\shigatyousa\antigravity\HiOmi\lidars\.temp\PointCloud\Block1\lidar_cloud.las (988.6 MB)
+  - D:\shigatyousa\antigravity\HiOmi\lidars\.temp\PointCloud\Block10\lidar_cloud.las (1,164.3 MB)
+  - D:\shigatyousa\antigravity\HiOmi\lidars\.temp\PointCloud\Block11\lidar_cloud.las (1,259.5 MB)
+  - D:\shigatyousa\antigravity\HiOmi\lidars\.temp\PointCloud\Block12\lidar_cloud.las (1,090.9 MB)
+  - D:\shigatyousa\antigravity\HiOmi\lidars\.temp\PointCloud\Block13\lidar_cloud.las (696.6 MB)
+  - D:\shigatyousa\antigravity\HiOmi\lidars\.temp\PointCloud\Block14\lidar_cloud.las (801.6 MB)
+  - D:\shigatyousa\antigravity\HiOmi\lidars\.temp\PointCloud\Block15\lidar_cloud.las (1,017.1 MB)
+  - D:\shigatyousa\antigravity\HiOmi\lidars\.temp\PointCloud\Block16\lidar_cloud.las (1,131.1 MB)
+  - D:\shigatyousa\antigravity\HiOmi\lidars\.temp\PointCloud\Block17\lidar_cloud.las (1,234.2 MB)
+  - D:\shigatyousa\antigravity\HiOmi\lidars\.temp\PointCloud\Block18\lidar_cloud.las (1,481.7 MB)
+  - D:\shigatyousa\antigravity\HiOmi\lidars\.temp\PointCloud\Block19\lidar_cloud.las (1,172.7 MB)
+  - D:\shigatyousa\antigravity\HiOmi\lidars\.temp\PointCloud\Block2\lidar_cloud.las (957.8 MB)
+  - D:\shigatyousa\antigravity\HiOmi\lidars\.temp\PointCloud\Block20\lidar_cloud.las (951.4 MB)
+  - D:\shigatyousa\antigravity\HiOmi\lidars\.temp\PointCloud\Block21\lidar_cloud.las (1,163.9 MB)
+  - D:\shigatyousa\antigravity\HiOmi\lidars\.temp\PointCloud\Block22\lidar_cloud.las (1,163.1 MB)
+  - D:\shigatyousa\antigravity\HiOmi\lidars\.temp\PointCloud\Block23\lidar_cloud.las (1,547.8 MB)
+  - D:\shigatyousa\antigravity\HiOmi\lidars\.temp\PointCloud\Block24\lidar_cloud.las (1,267.5 MB)
+  - D:\shigatyousa\antigravity\HiOmi\lidars\.temp\PointCloud\Block25\lidar_cloud.las (904.6 MB)
+  - D:\shigatyousa\antigravity\HiOmi\lidars\.temp\PointCloud\Block3\lidar_cloud.las (1,537.2 MB)
+  - D:\shigatyousa\antigravity\HiOmi\lidars\.temp\PointCloud\Block4\lidar_cloud.las (1,197.2 MB)
+  - D:\shigatyousa\antigravity\HiOmi\lidars\.temp\PointCloud\Block5\lidar_cloud.las (1,387.6 MB)
+  - D:\shigatyousa\antigravity\HiOmi\lidars\.temp\PointCloud\Block6\lidar_cloud.las (1,168.9 MB)
+  - D:\shigatyousa\antigravity\HiOmi\lidars\.temp\PointCloud\Block7\lidar_cloud.las (1,280.6 MB)
+  - D:\shigatyousa\antigravity\HiOmi\lidars\.temp\PointCloud\Block8\lidar_cloud.las (1,004.4 MB)
+  - D:\shigatyousa\antigravity\HiOmi\lidars\.temp\PointCloud\Block9\lidar_cloud.las (753.9 MB)
+  - D:\shigatyousa\antigravity\HiOmi\lidars\terra_las_1_4\cloud0.las (1,765.9 MB)
+  - D:\shigatyousa\antigravity\HiOmi\lidars\terra_las_1_4\cloud1.las (1,170.8 MB)
+  - D:\shigatyousa\antigravity\HiOmi\lidars\terra_las_1_4\cloud10.las (1,377.8 MB)
+  - D:\shigatyousa\antigravity\HiOmi\lidars\terra_las_1_4\cloud11.las (1,489.3 MB)
+  - D:\shigatyousa\antigravity\HiOmi\lidars\terra_las_1_4\cloud12.las (1,291.6 MB)
+  - D:\shigatyousa\antigravity\HiOmi\lidars\terra_las_1_4\cloud13.las (823.0 MB)
+  - D:\shigatyousa\antigravity\HiOmi\lidars\terra_las_1_4\cloud14.las (947.9 MB)
+  - D:\shigatyousa\antigravity\HiOmi\lidars\terra_las_1_4\cloud15.las (1,207.2 MB)
+  - D:\shigatyousa\antigravity\HiOmi\lidars\terra_las_1_4\cloud16.las (1,340.2 MB)
+  - D:\shigatyousa\antigravity\HiOmi\lidars\terra_las_1_4\cloud17.las (1,463.5 MB)
+  - D:\shigatyousa\antigravity\HiOmi\lidars\terra_las_1_4\cloud18.las (1,757.5 MB)
+  - D:\shigatyousa\antigravity\HiOmi\lidars\terra_las_1_4\cloud19.las (1,392.7 MB)
+  - D:\shigatyousa\antigravity\HiOmi\lidars\terra_las_1_4\cloud2.las (1,134.9 MB)
+  - D:\shigatyousa\antigravity\HiOmi\lidars\terra_las_1_4\cloud20.las (1,127.3 MB)
+  - D:\shigatyousa\antigravity\HiOmi\lidars\terra_las_1_4\cloud21.las (1,378.2 MB)
+  - D:\shigatyousa\antigravity\HiOmi\lidars\terra_las_1_4\cloud22.las (1,375.0 MB)
+  - D:\shigatyousa\antigravity\HiOmi\lidars\terra_las_1_4\cloud23.las (1,830.0 MB)
+  - D:\shigatyousa\antigravity\HiOmi\lidars\terra_las_1_4\cloud24.las (1,501.3 MB)
+  - D:\shigatyousa\antigravity\HiOmi\lidars\terra_las_1_4\cloud25.las (1,071.8 MB)
+  - D:\shigatyousa\antigravity\HiOmi\lidars\terra_las_1_4\cloud3.las (1,816.4 MB)
+  - D:\shigatyousa\antigravity\HiOmi\lidars\terra_las_1_4\cloud4.las (1,418.4 MB)
+  - D:\shigatyousa\antigravity\HiOmi\lidars\terra_las_1_4\cloud5.las (1,644.8 MB)
+  - D:\shigatyousa\antigravity\HiOmi\lidars\terra_las_1_4\cloud6.las (1,383.8 MB)
+  - D:\shigatyousa\antigravity\HiOmi\lidars\terra_las_1_4\cloud7.las (1,513.1 MB)
+  - D:\shigatyousa\antigravity\HiOmi\lidars\terra_las_1_4\cloud8.las (1,188.9 MB)
+  - D:\shigatyousa\antigravity\HiOmi\lidars\terra_las_1_4\cloud9.las (891.7 MB)
+  - D:\shigatyousa\antigravity\HiOmi1\lidars\.temp\PointCloud\Block0\lidar_cloud.las (1,414.5 MB)
+  - D:\shigatyousa\antigravity\HiOmi1\lidars\.temp\PointCloud\Block1\lidar_cloud.las (1,328.5 MB)
+  - D:\shigatyousa\antigravity\HiOmi1\lidars\.temp\PointCloud\Block10\lidar_cloud.las (1,290.1 MB)
+  - D:\shigatyousa\antigravity\HiOmi1\lidars\.temp\PointCloud\Block11\lidar_cloud.las (1,080.1 MB)
+  - D:\shigatyousa\antigravity\HiOmi1\lidars\.temp\PointCloud\Block12\lidar_cloud.las (1,537.0 MB)
+  - D:\shigatyousa\antigravity\HiOmi1\lidars\.temp\PointCloud\Block2\lidar_cloud.las (1,433.2 MB)
+  - D:\shigatyousa\antigravity\HiOmi1\lidars\.temp\PointCloud\Block3\lidar_cloud.las (1,319.3 MB)
+  - D:\shigatyousa\antigravity\HiOmi1\lidars\.temp\PointCloud\Block4\lidar_cloud.las (1,268.8 MB)
+  - D:\shigatyousa\antigravity\HiOmi1\lidars\.temp\PointCloud\Block5\lidar_cloud.las (1,360.4 MB)
+  - D:\shigatyousa\antigravity\HiOmi1\lidars\.temp\PointCloud\Block6\lidar_cloud.las (1,582.3 MB)
+  - D:\shigatyousa\antigravity\HiOmi1\lidars\.temp\PointCloud\Block7\lidar_cloud.las (809.7 MB)
+  - D:\shigatyousa\antigravity\HiOmi1\lidars\.temp\PointCloud\Block8\lidar_cloud.las (1,226.3 MB)
+  - D:\shigatyousa\antigravity\HiOmi1\lidars\.temp\PointCloud\Block9\lidar_cloud.las (1,163.7 MB)
+  - D:\shigatyousa\antigravity\HiOmi1\lidars\terra_las_1_4\cloud0.las (1,680.9 MB)
+  - D:\shigatyousa\antigravity\HiOmi1\lidars\terra_las_1_4\cloud1.las (1,575.5 MB)
+  - D:\shigatyousa\antigravity\HiOmi1\lidars\terra_las_1_4\cloud10.las (1,524.7 MB)
+  - D:\shigatyousa\antigravity\HiOmi1\lidars\terra_las_1_4\cloud11.las (1,281.4 MB)
+  - D:\shigatyousa\antigravity\HiOmi1\lidars\terra_las_1_4\cloud12.las (1,823.4 MB)
+  - D:\shigatyousa\antigravity\HiOmi1\lidars\terra_las_1_4\cloud2.las (1,698.7 MB)
+  - D:\shigatyousa\antigravity\HiOmi1\lidars\terra_las_1_4\cloud3.las (1,566.2 MB)
+  - D:\shigatyousa\antigravity\HiOmi1\lidars\terra_las_1_4\cloud4.las (1,506.2 MB)
+  - D:\shigatyousa\antigravity\HiOmi1\lidars\terra_las_1_4\cloud5.las (1,610.6 MB)
+  - D:\shigatyousa\antigravity\HiOmi1\lidars\terra_las_1_4\cloud6.las (1,873.2 MB)
+  - D:\shigatyousa\antigravity\HiOmi1\lidars\terra_las_1_4\cloud7.las (958.7 MB)
+  - D:\shigatyousa\antigravity\HiOmi1\lidars\terra_las_1_4\cloud8.las (1,450.2 MB)
+  - D:\shigatyousa\antigravity\HiOmi1\lidars\terra_las_1_4\cloud9.las (1,374.9 MB)
+
+[2] LAS/LAZ Headers:
+  lidar_cloud.las: magic=LASF v1.4, fmt=6, pts=52,180,639, X=[0.00, 0.00], Y=[0.00, 0.00], Z=[0.00, 0.00]
+  lidar_cloud.las: magic=LASF v1.4, fmt=6, pts=34,552,758, X=[0.00, 0.00], Y=[0.00, 0.00], Z=[0.00, 0.00]
+  lidar_cloud.las: magic=LASF v1.4, fmt=6, pts=40,695,346, X=[0.00, 0.00], Y=[0.00, 0.00], Z=[0.00, 0.00]
+  lidar_cloud.las: magic=LASF v1.4, fmt=6, pts=44,024,094, X=[0.00, 0.00], Y=[0.00, 0.00], Z=[0.00, 0.00]
+  lidar_cloud.las: magic=LASF v1.4, fmt=6, pts=38,128,573, X=[0.00, 0.00], Y=[0.00, 0.00], Z=[0.00, 0.00]
+  lidar_cloud.las: magic=LASF v1.4, fmt=6, pts=24,348,000, X=[0.00, 0.00], Y=[0.00, 0.00], Z=[0.00, 0.00]
+  lidar_cloud.las: magic=LASF v1.4, fmt=6, pts=28,016,953, X=[0.00, 0.00], Y=[0.00, 0.00], Z=[0.00, 0.00]
+  lidar_cloud.las: magic=LASF v1.4, fmt=6, pts=35,548,689, X=[0.00, 0.00], Y=[0.00, 0.00], Z=[0.00, 0.00]
+  lidar_cloud.las: magic=LASF v1.4, fmt=6, pts=39,535,993, X=[0.00, 0.00], Y=[0.00, 0.00], Z=[0.00, 0.00]
+  lidar_cloud.las: magic=LASF v1.4, fmt=6, pts=43,137,191, X=[0.00, 0.00], Y=[0.00, 0.00], Z=[0.00, 0.00]
+  lidar_cloud.las: magic=LASF v1.4, fmt=6, pts=51,787,736, X=[0.00, 0.00], Y=[0.00, 0.00], Z=[0.00, 0.00]
+  lidar_cloud.las: magic=LASF v1.4, fmt=6, pts=40,988,909, X=[0.00, 0.00], Y=[0.00, 0.00], Z=[0.00, 0.00]
+  lidar_cloud.las: magic=LASF v1.4, fmt=6, pts=33,476,613, X=[0.00, 0.00], Y=[0.00, 0.00], Z=[0.00, 0.00]
+  lidar_cloud.las: magic=LASF v1.4, fmt=6, pts=33,253,859, X=[0.00, 0.00], Y=[0.00, 0.00], Z=[0.00, 0.00]
+  lidar_cloud.las: magic=LASF v1.4, fmt=6, pts=40,680,891, X=[0.00, 0.00], Y=[0.00, 0.00], Z=[0.00, 0.00]
+  lidar_cloud.las: magic=LASF v1.4, fmt=6, pts=40,654,704, X=[0.00, 0.00], Y=[0.00, 0.00], Z=[0.00, 0.00]
+  lidar_cloud.las: magic=LASF v1.4, fmt=6, pts=54,099,643, X=[0.00, 0.00], Y=[0.00, 0.00], Z=[0.00, 0.00]
+  lidar_cloud.las: magic=LASF v1.4, fmt=6, pts=44,302,360, X=[0.00, 0.00], Y=[0.00, 0.00], Z=[0.00, 0.00]
+  lidar_cloud.las: magic=LASF v1.4, fmt=6, pts=31,618,156, X=[0.00, 0.00], Y=[0.00, 0.00], Z=[0.00, 0.00]
+  lidar_cloud.las: magic=LASF v1.4, fmt=6, pts=53,729,904, X=[0.00, 0.00], Y=[0.00, 0.00], Z=[0.00, 0.00]
+  lidar_cloud.las: magic=LASF v1.4, fmt=6, pts=41,844,885, X=[0.00, 0.00], Y=[0.00, 0.00], Z=[0.00, 0.00]
+  lidar_cloud.las: magic=LASF v1.4, fmt=6, pts=48,501,753, X=[0.00, 0.00], Y=[0.00, 0.00], Z=[0.00, 0.00]
+  lidar_cloud.las: magic=LASF v1.4, fmt=6, pts=40,855,294, X=[0.00, 0.00], Y=[0.00, 0.00], Z=[0.00, 0.00]
+  lidar_cloud.las: magic=LASF v1.4, fmt=6, pts=44,758,732, X=[0.00, 0.00], Y=[0.00, 0.00], Z=[0.00, 0.00]
+  lidar_cloud.las: magic=LASF v1.4, fmt=6, pts=35,107,847, X=[0.00, 0.00], Y=[0.00, 0.00], Z=[0.00, 0.00]
+  lidar_cloud.las: magic=LASF v1.4, fmt=6, pts=26,349,568, X=[0.00, 0.00], Y=[0.00, 0.00], Z=[0.00, 0.00]
+  cloud0.las: magic=LASF v1.4, fmt=7, pts=51,435,248, X=[625978.10, 626209.70], Y=[3889166.31, 3889450.36], Z=[473.67, 604.46]
+  cloud1.las: magic=LASF v1.4, fmt=7, pts=34,101,256, X=[626194.75, 626307.39], Y=[3889173.87, 3889363.82], Z=[465.40, 540.09]
+  cloud10.las: magic=LASF v1.4, fmt=7, pts=40,131,116, X=[626293.72, 626443.29], Y=[3889443.00, 3889537.49], Z=[529.82, 635.27]
+  cloud11.las: magic=LASF v1.4, fmt=7, pts=43,378,409, X=[626293.72, 626443.29], Y=[3889523.41, 3889617.82], Z=[550.08, 660.82]
+  cloud12.las: magic=LASF v1.4, fmt=7, pts=37,619,326, X=[626430.81, 626668.73], Y=[3889442.92, 3889535.56], Z=[494.76, 620.44]
+  cloud13.las: magic=LASF v1.4, fmt=7, pts=23,972,640, X=[626430.74, 626636.06], Y=[3889520.71, 3889617.90], Z=[513.50, 627.95]
+  cloud14.las: magic=LASF v1.4, fmt=7, pts=27,608,521, X=[625947.07, 626132.84], Y=[3889603.52, 3889697.99], Z=[605.36, 710.78]
+  cloud15.las: magic=LASF v1.4, fmt=7, pts=35,163,526, X=[625875.95, 626132.82], Y=[3889683.50, 3889776.61], Z=[630.78, 732.69]
+  cloud16.las: magic=LASF v1.4, fmt=7, pts=39,036,520, X=[626120.34, 626249.58], Y=[3889604.01, 3889697.37], Z=[550.50, 671.82]
+  cloud17.las: magic=LASF v1.4, fmt=7, pts=42,628,102, X=[626120.36, 626249.56], Y=[3889683.84, 3889776.31], Z=[582.19, 698.49]
+  cloud18.las: magic=LASF v1.4, fmt=7, pts=51,191,904, X=[625858.87, 626124.22], Y=[3889761.44, 3890006.90], Z=[635.21, 769.16]
+  cloud19.las: magic=LASF v1.4, fmt=7, pts=40,564,175, X=[626110.31, 626249.57], Y=[3889762.64, 3889855.14], Z=[626.45, 729.26]
+  cloud2.las: magic=LASF v1.4, fmt=7, pts=33,056,738, X=[626194.80, 626306.30], Y=[3889350.80, 3889448.77], Z=[488.05, 576.21]
+  cloud20.las: magic=LASF v1.4, fmt=7, pts=32,834,590, X=[626109.31, 626249.92], Y=[3889841.34, 3890031.44], Z=[676.71, 770.74]
+  cloud21.las: magic=LASF v1.4, fmt=7, pts=40,144,407, X=[626237.03, 626374.95], Y=[3889603.90, 3889701.19], Z=[556.51, 682.00]
+  cloud22.las: magic=LASF v1.4, fmt=7, pts=40,050,979, X=[626237.01, 626374.98], Y=[3889687.43, 3889786.41], Z=[598.13, 725.23]
+  cloud23.las: magic=LASF v1.4, fmt=7, pts=53,303,912, X=[626361.17, 626614.02], Y=[3889602.71, 3889786.04], Z=[532.79, 719.75]
+  cloud24.las: magic=LASF v1.4, fmt=7, pts=43,727,677, X=[626237.02, 626500.04], Y=[3889769.72, 3889871.61], Z=[646.57, 769.72]
+  cloud25.las: magic=LASF v1.4, fmt=7, pts=31,219,601, X=[626236.00, 626465.54], Y=[3889854.36, 3890041.81], Z=[672.20, 791.13]
+  cloud3.las: magic=LASF v1.4, fmt=7, pts=52,906,972, X=[625924.72, 626170.01], Y=[3889434.95, 3889618.34], Z=[529.09, 678.65]
+  cloud4.las: magic=LASF v1.4, fmt=7, pts=41,313,135, X=[626156.22, 626306.29], Y=[3889435.21, 3889533.71], Z=[503.53, 613.20]
+  cloud5.las: magic=LASF v1.4, fmt=7, pts=47,909,496, X=[626156.22, 626306.28], Y=[3889519.61, 3889617.83], Z=[522.34, 640.69]
+  cloud6.las: magic=LASF v1.4, fmt=7, pts=40,305,851, X=[626293.45, 626441.76], Y=[3889185.14, 3889376.09], Z=[464.76, 536.18]
+  cloud7.las: magic=LASF v1.4, fmt=7, pts=44,072,535, X=[626293.71, 626441.12], Y=[3889362.06, 3889457.05], Z=[485.52, 599.03]
+  cloud8.las: magic=LASF v1.4, fmt=7, pts=34,629,366, X=[626427.20, 626510.52], Y=[3889226.99, 3889456.12], Z=[466.24, 575.46]
+  cloud9.las: magic=LASF v1.4, fmt=7, pts=25,973,585, X=[626495.10, 626683.72], Y=[3889251.10, 3889457.13], Z=[471.22, 543.18]
+  lidar_cloud.las: magic=LASF v1.4, fmt=6, pts=49,439,431, X=[0.00, 0.00], Y=[0.00, 0.00], Z=[0.00, 0.00]
+  lidar_cloud.las: magic=LASF v1.4, fmt=6, pts=46,435,860, X=[0.00, 0.00], Y=[0.00, 0.00], Z=[0.00, 0.00]
+  lidar_cloud.las: magic=LASF v1.4, fmt=6, pts=45,091,325, X=[0.00, 0.00], Y=[0.00, 0.00], Z=[0.00, 0.00]
+  lidar_cloud.las: magic=LASF v1.4, fmt=6, pts=37,751,931, X=[0.00, 0.00], Y=[0.00, 0.00], Z=[0.00, 0.00]
+  lidar_cloud.las: magic=LASF v1.4, fmt=6, pts=53,721,451, X=[0.00, 0.00], Y=[0.00, 0.00], Z=[0.00, 0.00]
+  lidar_cloud.las: magic=LASF v1.4, fmt=6, pts=50,092,662, X=[0.00, 0.00], Y=[0.00, 0.00], Z=[0.00, 0.00]
+  lidar_cloud.las: magic=LASF v1.4, fmt=6, pts=46,112,004, X=[0.00, 0.00], Y=[0.00, 0.00], Z=[0.00, 0.00]
+  lidar_cloud.las: magic=LASF v1.4, fmt=6, pts=44,346,787, X=[0.00, 0.00], Y=[0.00, 0.00], Z=[0.00, 0.00]
+  lidar_cloud.las: magic=LASF v1.4, fmt=6, pts=47,548,623, X=[0.00, 0.00], Y=[0.00, 0.00], Z=[0.00, 0.00]
+  lidar_cloud.las: magic=LASF v1.4, fmt=6, pts=55,305,569, X=[0.00, 0.00], Y=[0.00, 0.00], Z=[0.00, 0.00]
+  lidar_cloud.las: magic=LASF v1.4, fmt=6, pts=28,302,229, X=[0.00, 0.00], Y=[0.00, 0.00], Z=[0.00, 0.00]
+  lidar_cloud.las: magic=LASF v1.4, fmt=6, pts=42,862,580, X=[0.00, 0.00], Y=[0.00, 0.00], Z=[0.00, 0.00]
+  lidar_cloud.las: magic=LASF v1.4, fmt=6, pts=40,675,982, X=[0.00, 0.00], Y=[0.00, 0.00], Z=[0.00, 0.00]
+  cloud0.las: magic=LASF v1.4, fmt=7, pts=48,958,785, X=[620926.92, 621099.25], Y=[3898096.59, 3898286.77], Z=[343.39, 439.55]
+  cloud1.las: magic=LASF v1.4, fmt=7, pts=45,888,456, X=[621085.57, 621202.28], Y=[3898109.95, 3898286.72], Z=[327.18, 419.97]
+  cloud10.las: magic=LASF v1.4, fmt=7, pts=44,411,144, X=[621212.50, 621318.65], Y=[3898384.32, 3898500.46], Z=[384.54, 477.05]
+  cloud11.las: magic=LASF v1.4, fmt=7, pts=37,324,659, X=[621305.62, 621487.03], Y=[3898384.27, 3898501.20], Z=[323.81, 440.82]
+  cloud12.las: magic=LASF v1.4, fmt=7, pts=53,110,704, X=[621211.46, 621474.53], Y=[3898486.39, 3898701.59], Z=[334.28, 475.71]
+  cloud2.las: magic=LASF v1.4, fmt=7, pts=49,479,288, X=[620947.76, 621101.56], Y=[3898273.18, 3898397.30], Z=[363.80, 446.59]
+  cloud3.las: magic=LASF v1.4, fmt=7, pts=45,618,832, X=[621088.33, 621201.93], Y=[3898273.72, 3898397.18], Z=[337.41, 432.51]
+  cloud4.las: magic=LASF v1.4, fmt=7, pts=43,869,935, X=[621188.51, 621305.28], Y=[3898108.69, 3898297.24], Z=[309.66, 409.15]
+  cloud5.las: magic=LASF v1.4, fmt=7, pts=46,912,416, X=[621188.85, 621304.43], Y=[3898284.22, 3898397.20], Z=[349.58, 461.42]
+  cloud6.las: magic=LASF v1.4, fmt=7, pts=54,561,628, X=[621289.79, 621491.41], Y=[3898117.77, 3898398.19], Z=[301.42, 445.61]
+  cloud7.las: magic=LASF v1.4, fmt=7, pts=27,923,240, X=[620987.93, 621131.67], Y=[3898383.81, 3898509.14], Z=[374.20, 473.19]
+  cloud8.las: magic=LASF v1.4, fmt=7, pts=42,240,400, X=[621118.42, 621225.64], Y=[3898384.31, 3898508.53], Z=[364.86, 477.05]
+  cloud9.las: magic=LASF v1.4, fmt=7, pts=40,046,094, X=[621058.55, 621225.68], Y=[3898494.92, 3898698.52], Z=[399.87, 491.05]
+
+[3] GPS Shapefile Points:
+  kimigahata_gps.shp: 10001 -> Lat=35.140717, Lon=136.387446 | JPR6 X=35305.09, Y=-95260.12
+  kimigahata_gps.shp: 10002 -> Lat=35.140772, Lon=136.387541 | JPR6 X=35313.78, Y=-95253.97
+  kimigahata_gps.shp: 10003 -> Lat=35.140693, Lon=136.387586 | JPR6 X=35317.89, Y=-95262.75
+  kimigahata_gps.shp: 10004 -> Lat=35.140652, Lon=136.387498 | JPR6 X=35309.90, Y=-95267.27
+  kimigahata_gps.shp: 1-1 -> Lat=35.140705, Lon=136.387525 | JPR6 X=35312.31, Y=-95261.42
+  kimigahata_gps.shp: 1-2 -> Lat=35.140759, Lon=136.387532 | JPR6 X=35312.95, Y=-95255.47
+  kimigahata_gps.shp: 1-3 -> Lat=35.140656, Lon=136.387548 | JPR6 X=35314.44, Y=-95266.88
+  kimigahata_gps.shp: 20001 -> Lat=35.141465, Lon=136.387376 | JPR6 X=35298.42, Y=-95177.20
+  kimigahata_gps.shp: 20002 -> Lat=35.141461, Lon=136.387448 | JPR6 X=35304.97, Y=-95177.62
+  kimigahata_gps.shp: 20003 -> Lat=35.141386, Lon=136.387418 | JPR6 X=35302.28, Y=-95185.92
+  kimigahata_gps.shp: 20004 -> Lat=35.141404, Lon=136.387336 | JPR6 X=35294.78, Y=-95183.97
+  kimigahata_gps.shp: 2-1 -> Lat=35.141464, Lon=136.387444 | JPR6 X=35304.59, Y=-95177.25
+  kimigahata_gps.shp: 2-2 -> Lat=35.141421, Lon=136.387351 | JPR6 X=35296.22, Y=-95182.01
+  kimigahata_gps.shp: 2-3 -> Lat=35.141449, Lon=136.387370 | JPR6 X=35297.89, Y=-95178.98
+  kimigahata_gps.shp: 30001 -> Lat=35.141984, Lon=136.387196 | JPR6 X=35281.77, Y=-95119.70
+  kimigahata_gps.shp: 30002 -> Lat=35.141993, Lon=136.387306 | JPR6 X=35291.83, Y=-95118.57
+  kimigahata_gps.shp: 30003 -> Lat=35.141918, Lon=136.387352 | JPR6 X=35296.07, Y=-95126.96
+  kimigahata_gps.shp: 30004 -> Lat=35.141909, Lon=136.387243 | JPR6 X=35286.11, Y=-95128.00
+  kimigahata_gps.shp: 3-1 -> Lat=35.141968, Lon=136.387247 | JPR6 X=35286.43, Y=-95121.40
+  kimigahata_gps.shp: 3-2 -> Lat=35.141944, Lon=136.387300 | JPR6 X=35291.33, Y=-95124.06
+  kimigahata_gps.shp: 3-3 -> Lat=35.141999, Lon=136.387314 | JPR6 X=35292.58, Y=-95117.98
+  kimigahata_gps.shp: 40001 -> Lat=35.142165, Lon=136.387344 | JPR6 X=35295.25, Y=-95099.49
+  kimigahata_gps.shp: 40002 -> Lat=35.142148, Lon=136.387452 | JPR6 X=35305.09, Y=-95101.41
+  kimigahata_gps.shp: 40003 -> Lat=35.142075, Lon=136.387438 | JPR6 X=35303.80, Y=-95109.49
+  kimigahata_gps.shp: 40004 -> Lat=35.142090, Lon=136.387331 | JPR6 X=35294.09, Y=-95107.85
+  kimigahata_gps.shp: 4-1 -> Lat=35.142095, Lon=136.387361 | JPR6 X=35296.84, Y=-95107.24
+  kimigahata_gps.shp: 4-2 -> Lat=35.142160, Lon=136.387389 | JPR6 X=35299.29, Y=-95100.09
+  kimigahata_gps.shp: 4-3 -> Lat=35.142140, Lon=136.387430 | JPR6 X=35303.10, Y=-95102.30
+  minamiushirodani_gps.shp: 31001 -> Lat=35.220304, Lon=136.332255 | JPR6 X=30246.47, Y=-86449.42
+  minamiushirodani_gps.shp: 31002 -> Lat=35.220287, Lon=136.332387 | JPR6 X=30258.52, Y=-86451.28
+  minamiushirodani_gps.shp: 31003 -> Lat=35.220249, Lon=136.332342 | JPR6 X=30254.42, Y=-86455.47
+  minamiushirodani_gps.shp: 31004 -> Lat=35.220234, Lon=136.332247 | JPR6 X=30245.78, Y=-86457.21
+  minamiushirodani_gps.shp: 7-1 -> Lat=35.220264, Lon=136.332380 | JPR6 X=30257.84, Y=-86453.86
+  minamiushirodani_gps.shp: 7-2 -> Lat=35.220206, Lon=136.332358 | JPR6 X=30255.90, Y=-86460.26
+  minamiushirodani_gps.shp: 7-3 -> Lat=35.220297, Lon=136.332306 | JPR6 X=30251.09, Y=-86450.17
+  minamiushirodani_gps.shp: 41001 -> Lat=35.221939, Lon=136.328929 | JPR6 X=29943.08, Y=-86269.11
+  minamiushirodani_gps.shp: 41002 -> Lat=35.222004, Lon=136.329013 | JPR6 X=29950.72, Y=-86261.84
+  minamiushirodani_gps.shp: 41003 -> Lat=35.221938, Lon=136.329071 | JPR6 X=29956.02, Y=-86269.18
+  minamiushirodani_gps.shp: 41004 -> Lat=35.221840, Lon=136.329019 | JPR6 X=29951.29, Y=-86280.04
+  minamiushirodani_gps.shp: 8-1 -> Lat=35.221963, Lon=136.328942 | JPR6 X=29944.30, Y=-86266.39
+  minamiushirodani_gps.shp: 8-2 -> Lat=35.221965, Lon=136.328967 | JPR6 X=29946.55, Y=-86266.16
+  minamiushirodani_gps.shp: 8-3 -> Lat=35.221933, Lon=136.329032 | JPR6 X=29952.51, Y=-86269.67
+  minamiushirodani2_gps.shp: 21001 -> Lat=35.220740, Lon=136.332079 | JPR6 X=30230.26, Y=-86401.08
+  minamiushirodani2_gps.shp: 21002 -> Lat=35.220728, Lon=136.332219 | JPR6 X=30243.03, Y=-86402.43
+  minamiushirodani2_gps.shp: 21003 -> Lat=35.220677, Lon=136.332149 | JPR6 X=30236.65, Y=-86408.06
+  minamiushirodani2_gps.shp: 21004 -> Lat=35.220683, Lon=136.332034 | JPR6 X=30226.21, Y=-86407.44
+  minamiushirodani2_gps.shp: 6-3 -> Lat=35.220703, Lon=136.332095 | JPR6 X=30231.79, Y=-86405.26
+  minamiushirodani2_gps.shp: 6-2 -> Lat=35.220738, Lon=136.332135 | JPR6 X=30235.39, Y=-86401.31
+  minamiushirodani2_gps.shp: 6-1 -> Lat=35.220734, Lon=136.332167 | JPR6 X=30238.28, Y=-86401.72
+**********************
+Windows PowerShell transcript end
+End time: 20261204113846
+**********************

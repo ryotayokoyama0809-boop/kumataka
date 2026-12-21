@@ -1,0 +1,38 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261204123402
+Username: LAPTOP-5N7UIMRA\yyyok
+RunAs User: LAPTOP-5N7UIMRA\yyyok
+Configuration Name: 
+Machine: LAPTOP-5N7UIMRA (Microsoft Windows NT 10.0.26300.0)
+Host Application: powershell.exe -NoProfile -ExecutionPolicy Bypass -File D:\shigatyousa\antigravity\drone_comparison\run_drone_void_comparison.ps1
+Process ID: 2620
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is D:\shigatyousa\antigravity\drone_comparison\drone_void_comparison_log.txt
+==========================================================
+ ドローン(HiOmi/HiOmi1) vs mapry 連続林内空隙(2.0x2.0x0.5m) 比較
+==========================================================
+Loaded 39 drone LAS tiles.
+  Plot 1-1: ドローン=465,649点, 連続空隙=873.1m³ (64.9%) | mapry=連続空隙=253.4m³ (24.0%)
+  Plot 1-2: ドローン=421,951点, 連続空隙=484.1m³ (74.8%) | mapry=連続空隙=799.4m³ (60.7%)
+  Plot 1-3: ドローン=371,900点, 連続空隙=27.0m³ (3.4%) | mapry=連続空隙=7.6m³ (0.8%)
+  Plot 1-4: ドローン=401,699点, 連続空隙=300.1m³ (42.6%) | mapry=連続空隙=316.6m³ (33.7%)
+  Plot 2-2: ドローン=270,031点, 連続空隙=249.4m³ (37.6%) | mapry=連続空隙=73.1m³ (12.6%)
+  Plot 2-3: ドローン=410,485点, 連続空隙=414.5m³ (51.9%) | mapry=連続空隙=49.9m³ (4.4%)
+  Plot 2-4: ドローン点群なし (pts=0)
+
+==========================================================
+ 比較完了！ 結果CSV: D:\shigatyousa\antigravity\drone_comparison\drone_vs_mapry_void_comparison.csv
+==========================================================
+**********************
+Windows PowerShell transcript end
+End time: 20261204123457
+**********************
